@@ -1010,6 +1010,37 @@ a:hover { text-decoration-thickness: 2.5px; }
   font-size: .95rem;
   font-weight: 700;
 }
+.area-map { margin-top: clamp(2.5rem, 6vw, 4rem); margin-bottom: 0; }
+.area-map__frame {
+  position: relative;
+  aspect-ratio: 4 / 5; /* tall on phones so Brisbane, north of Logan, fits */
+  overflow: hidden;
+  border-radius: var(--r-xl);
+  background: var(--mist);
+  box-shadow: var(--shadow-deep);
+}
+@media (min-width: 768px) { .area-map__frame { aspect-ratio: 16 / 7; } }
+.area-map__frame::after {
+  /* glass rim over the map edge */
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(11, 30, 42, .1), inset 0 1px 0 rgba(255, 255, 255, .6);
+  pointer-events: none;
+  content: "";
+}
+.area-map__frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+.area-map__caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .5rem 1.5rem;
+  margin-top: 1rem;
+  color: rgba(11, 30, 42, .72);
+  font-size: .95rem;
+}
+.area-map__caption a { color: var(--sea); font-weight: 700; }
+
 .area__base span {
   width: 10px;
   height: 10px;

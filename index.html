@@ -396,7 +396,8 @@
       </div>
     </section>
 
-    <!-- 7. Service area. No map: mobile service, and the owner keeps the street address private. -->
+    <!-- 7. Service area. Map added at the client's request (overrides the brief's "no map"). It shows the region only:
+         no street address and no customer locations. Add suburb names once the client confirms where he works. -->
     <section class="section" aria-labelledby="area-title">
       <div class="wrap area">
         <div data-in>
@@ -409,6 +410,17 @@
           <p>Not sure if you're in range? Call or text <a class="phone" href="tel:+61405084108">0405 084 108</a>.</p>
         </div>
       </div>
+      <figure class="wrap area-map" data-in>
+        <div class="area-map__frame">
+          <iframe src="https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m3!2m1!1sLogan+City+QLD!6i10"
+                  title="Google map of the service area: Logan, with Brisbane to the north"
+                  loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+        <figcaption class="area-map__caption">
+          <span>Logan, Brisbane and surrounding areas</span>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Logan+City+QLD">Open in Google Maps</a>
+        </figcaption>
+      </figure>
     </section>
 
     <!-- 8. Call block -->
