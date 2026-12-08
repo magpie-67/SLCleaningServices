@@ -553,6 +553,20 @@ a:hover { text-decoration-thickness: 2.5px; }
 /* ---------- Before/after slider (signature element) ----------
    No JS: after image, then the before image underneath, both labelled.
    With JS: layered in a rounded window, range input on top. */
+/* Single full-resolution hero photo (stands in for the slider until sharp before/after pairs arrive). */
+.hero-shot {
+  position: relative;
+  aspect-ratio: 1280 / 914;
+  overflow: hidden;
+  border-radius: var(--r-xl);
+  background: var(--sea-mid);
+  box-shadow: var(--shadow-deep);
+}
+.hero-shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hero-shot .ba__label { top: 1.1rem; }
+.hero-shot .ba__label--before { left: 1.1rem; }
+.hero-shot .ba__label--after { right: 1.1rem; }
+
 .ba { position: relative; margin: 0; }
 .ba__layer { position: relative; margin: 0 0 1rem; }
 .ba__layer img { width: 100%; border-radius: var(--r-lg); }

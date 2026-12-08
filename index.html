@@ -114,31 +114,21 @@
         </div>
 
         <figure class="hero__slider" data-in="hero-frame">
-          <div class="ba" data-ba>
-            <!-- Plain-flow order without JS: after first, before underneath. -->
-            <div class="ba__layer ba__layer--after">
-              <picture>
-                <source type="image/webp" srcset="images/featured/couch-blue-corner-lounge-seats-after.webp">
-                <img src="images/featured/couch-blue-corner-lounge-seats-after.jpg" width="486" height="348" fetchpriority="high"
-                     alt="The same light blue lounge after cleaning: seat cushions evenly coloured with no water mark, back cushions propped up to dry.">
-              </picture>
-              <span class="ba__label ba__label--after glass">After</span>
-            </div>
-            <div class="ba__layer ba__layer--before">
-              <picture>
-                <source type="image/webp" srcset="images/featured/couch-blue-corner-lounge-stain-before.webp">
-                <img src="images/featured/couch-blue-corner-lounge-stain-before.jpg" width="486" height="348"
-                     alt="Light blue fabric lounge before cleaning, with a large brown water mark across the left seat cushion.">
-              </picture>
-              <span class="ba__label ba__label--before glass">Before</span>
-            </div>
-            <input class="ba__range" type="range" min="0" max="100" step="1" value="50"
-                   aria-label="Drag to compare before and after cleaning" aria-valuetext="Showing 50% after" hidden>
-            <span class="ba__handle" aria-hidden="true">
-              <span class="ba__knob glass"><svg viewBox="0 0 24 24" focusable="false"><path d="M9.5 6 3.5 12l6 6V6Zm5 0v12l6-6-6-6Z"/></svg></span>
-            </span>
+          <!-- HERO PHOTO: the only full-resolution job photo supplied so far (the other photos are 243px Google thumbnails and looked blurry this big).
+               When the client sends full-size before/after pairs, swap the before/after slider back in here: its markup is in git commit eb6b0f4, and its CSS (.ba) and JS (initSliders) are still in place. -->
+          <div class="hero-shot">
+            <picture>
+              <source type="image/webp" sizes="(min-width: 1000px) 46vw, 92vw"
+                      srcset="images/featured/carpet-grey-hero-halfway-720.webp 720w, images/featured/carpet-grey-hero-halfway-1280.webp 1280w">
+              <img src="images/featured/carpet-grey-hero-halfway-720.jpg" sizes="(min-width: 1000px) 46vw, 92vw"
+                   srcset="images/featured/carpet-grey-hero-halfway-720.jpg 720w, images/featured/carpet-grey-hero-halfway-1280.jpg 1280w"
+                   width="1280" height="914" fetchpriority="high"
+                   alt="Grey carpet halfway through steam cleaning: lighter, freshly cleaned carpet with wand stripes on the left, darker uncleaned carpet on the right, and the steel cleaning wand in the corner.">
+            </picture>
+            <span class="ba__label ba__label--before glass">Cleaned</span>
+            <span class="ba__label ba__label--after glass">Still to clean</span>
           </div>
-          <figcaption class="ba__caption">A light blue corner lounge with a water mark on the seat. Same lounge, same room. Drag to compare.</figcaption>
+          <figcaption class="ba__caption">Grey carpet, halfway through the job. Left side cleaned, right side still to do.</figcaption>
         </figure>
 
         <ul class="proof hero__proof" aria-label="About SL Cleaning Services">

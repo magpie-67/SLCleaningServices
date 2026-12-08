@@ -3,6 +3,32 @@
   "rights_note": "All images are the business's own photos from its Google Business Profile. Owner must confirm each one before launch, and that none were uploaded by customers (brief 4.12, item 9).",
   "images": [
     {
+      "file": "images/featured/carpet-grey-hero-halfway-1280.jpg",
+      "webp": "images/featured/carpet-grey-hero-halfway-1280.webp",
+      "width": 1280,
+      "height": 914,
+      "original_file": "images/source/google-geougc-AA-BZggsbuH.jpg",
+      "shows": "Grey carpet halfway through steam cleaning: cleaned carpet with wand stripes on the left, uncleaned carpet on the right, steel wand bottom right.",
+      "type": "halfway",
+      "service": "carpet",
+      "used_on": "index.html hero",
+      "notes": "Landscape crop (y 1150 to 3310) of the full-resolution 3024x4032 original, downsized only. No enhancement.",
+      "source": "Google Business Profile — SL Cleaning Services"
+    },
+    {
+      "file": "images/featured/carpet-grey-hero-halfway-720.jpg",
+      "webp": "images/featured/carpet-grey-hero-halfway-720.webp",
+      "width": 720,
+      "height": 514,
+      "original_file": "images/source/google-geougc-AA-BZggsbuH.jpg",
+      "shows": "Grey carpet halfway through steam cleaning: cleaned carpet with wand stripes on the left, uncleaned carpet on the right, steel wand bottom right.",
+      "type": "halfway",
+      "service": "carpet",
+      "used_on": "index.html hero",
+      "notes": "Landscape crop (y 1150 to 3310) of the full-resolution 3024x4032 original, downsized only. No enhancement.",
+      "source": "Google Business Profile — SL Cleaning Services"
+    },
+    {
       "file": "images/featured/couch-blue-corner-lounge-stain-before.jpg",
       "webp": "images/featured/couch-blue-corner-lounge-stain-before.webp",
       "width": 486,
@@ -12,7 +38,7 @@
       "type": "before",
       "pair_id": "pair-01-blue-lounge",
       "service": "couches",
-      "used_on": "Hero slider (before); results.html",
+      "used_on": "results.html",
       "notes": "Supplied as a 243px-wide Google thumbnail; enlarged 2x (Lanczos, no AI upscaling). Replace with the full-size original when available.",
       "source": "Google Business Profile — SL Cleaning Services"
     },
@@ -26,7 +52,7 @@
       "type": "after",
       "pair_id": "pair-01-blue-lounge",
       "service": "couches",
-      "used_on": "Hero slider (after); results.html",
+      "used_on": "results.html",
       "notes": "Supplied as a 243px-wide Google thumbnail; enlarged 2x (Lanczos, no AI upscaling). Replace with the full-size original when available. Cropped to the seat cushions so it lines up with the before close-up in the slider.",
       "source": "Google Business Profile — SL Cleaning Services"
     },
