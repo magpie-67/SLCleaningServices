@@ -455,7 +455,7 @@
 
     // Signature: the photo window opens from a hairline, like a slit of light.
     if (frame) {
-      var ba = $('.ba, .hero-shot', frame);
+      var ba = $('.ba', frame);
       gsap.set(frame, { opacity: 1 });
       tl.fromTo(ba, { clipPath: 'inset(49.6% 0% 49.6% 0% round 32px)' },
         { clipPath: 'inset(0% 0% 0% 0% round 32px)', duration: 1.4, ease: 'expo.inOut', clearProps: 'clipPath' }, .25)

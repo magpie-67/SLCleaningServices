@@ -510,6 +510,10 @@ a:hover { text-decoration-thickness: 2.5px; }
 }
 .hero__chip-dot svg { width: 14px; height: 14px; fill: currentColor; }
 .hero__slider { grid-area: slider; margin: 0; }
+@media (min-width: 1000px) {
+  /* Kept modest so the thumbnail-sourced photos are not stretched further. */
+  .hero__slider { width: 100%; max-width: 460px; justify-self: center; align-self: center; }
+}
 .hero__proof { grid-area: proof; }
 
 @media (min-width: 1000px) {
@@ -553,20 +557,6 @@ a:hover { text-decoration-thickness: 2.5px; }
 /* ---------- Before/after slider (signature element) ----------
    No JS: after image, then the before image underneath, both labelled.
    With JS: layered in a rounded window, range input on top. */
-/* Single full-resolution hero photo (stands in for the slider until sharp before/after pairs arrive). */
-.hero-shot {
-  position: relative;
-  aspect-ratio: 1280 / 914;
-  overflow: hidden;
-  border-radius: var(--r-xl);
-  background: var(--sea-mid);
-  box-shadow: var(--shadow-deep);
-}
-.hero-shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.hero-shot .ba__label { top: 1.1rem; }
-.hero-shot .ba__label--before { left: 1.1rem; }
-.hero-shot .ba__label--after { right: 1.1rem; }
-
 .ba { position: relative; margin: 0; }
 .ba__layer { position: relative; margin: 0 0 1rem; }
 .ba__layer img { width: 100%; border-radius: var(--r-lg); }
@@ -586,18 +576,6 @@ a:hover { text-decoration-thickness: 2.5px; }
 }
 .ba__label--before { left: 1rem; }
 .ba__label--after { right: 1rem; }
-
-/* Faint wand stripes on the after side only. */
-.ba__layer--after::after {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  background: var(--wand-stripes);
-  color: rgba(255, 255, 255, .07);
-  border-radius: inherit;
-  pointer-events: none;
-  content: "";
-}
 
 .ba__handle { display: none; }
 
