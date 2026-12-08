@@ -143,6 +143,27 @@
     function tick() { if (!s.touched()) s.set(o.v); else this.kill(); }
   }
 
+  /* ---------- Hero background video: plays only when motion is allowed and the hero is on screen ---------- */
+  function initHeroVideo() {
+    var v = $('.hero__video');
+    if (!v) return;
+    var onScreen = true;
+    function sync() {
+      if (!reduceMotion.matches && onScreen && !document.hidden) {
+        var p = v.play();
+        if (p && p.catch) p.catch(function () {});
+      } else {
+        v.pause();
+      }
+    }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (e) { onScreen = e[0].isIntersecting; sync(); }).observe(v);
+    }
+    document.addEventListener('visibilitychange', sync);
+    if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', sync);
+    sync();
+  }
+
   /* ---------- Marquee of job photos ---------- */
   function initMarquee() {
     $$('.marquee').forEach(function (m) {
@@ -511,6 +532,7 @@
     initMenu();
     initSliders();
     initMarquee();
+    initHeroVideo();
     initSegmented();
     initJumpbar();
     initFilter();

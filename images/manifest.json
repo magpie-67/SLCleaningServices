@@ -197,5 +197,17 @@
       "shows": "Gold swallow 'SL' logo with phone +61 466 986 000.",
       "reason": "Shows a different phone number from the listing. Logo use pending client confirmation."
     }
+  ],
+  "media": [
+    {
+      "file": "media/hero-silk.webm",
+      "alt_formats": [
+        "media/hero-silk.mp4",
+        "media/hero-silk-poster.jpg"
+      ],
+      "shows": "Abstract flowing blue silk loop. Decorative hero background only, not a job photo.",
+      "source": "Free background video \"Blue Silk\" from motionsites.ai/backgrounds",
+      "notes": "Re-encoded to 1280px, 10s loop, no audio; hue shifted toward the sea palette (ffmpeg hue=-30, sat 1.25). Plays only when motion is allowed."
+    }
   ]
 }
