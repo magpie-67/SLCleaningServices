@@ -1,166 +1,310 @@
 // No contact form by design: contact is call/text only (client decision).
-// SL Cleaning Services: one script for every page. No libraries, no tracking.
-// Every phone link is a plain tel:/sms: link in the HTML and works without JS.
+// SL Cleaning Services: one site script. Motion uses GSAP, self-hosted in
+// /vendor (no CDN, no tracking). Everything works without JS or GSAP:
+// phone links are plain tel:/sms: links and all content is visible.
 
 (function () {
   'use strict';
 
   var root = document.documentElement;
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   root.classList.add('js');
 
-  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  // Hide entrance targets before first paint, but only if motion is allowed.
+  // If GSAP never arrives, a timeout shows everything again.
+  if (!reduceMotion.matches) {
+    root.classList.add('motion');
+    setTimeout(function () { if (!window.gsap) root.classList.remove('motion'); }, 2500);
+  }
 
-  /* ---------- 1. Mobile nav toggle ---------- */
-  function initNav() {
-    var toggle = document.querySelector('.nav-toggle');
-    var nav = document.getElementById('site-nav');
-    if (!toggle || !nav) return;
+  var $ = function (sel, ctx) { return (ctx || document).querySelector(sel); };
+  var $$ = function (sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); };
+  var canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
+  function motionOK() { return !reduceMotion.matches && !!window.gsap; }
 
+  /* ---------- Floating nav: scrolled state ---------- */
+  function initHeader() {
+    function onScroll() { root.classList.toggle('is-scrolled', window.scrollY > 12); }
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+
+  /* ---------- Nav pill: slides to the hovered/focused link, back to the current page ---------- */
+  function initNavPill() {
+    var nav = $('.site-nav');
+    var pill = nav && $('.nav-pill', nav);
+    if (!pill) return;
+    var links = $$('a', nav);
+    var current = $('a[aria-current="page"]', nav);
+
+    function moveTo(link) {
+      if (!link) { pill.style.setProperty('--pill-w', '0px'); return; }
+      var n = nav.getBoundingClientRect();
+      var r = link.getBoundingClientRect();
+      pill.style.setProperty('--pill-x', (r.left - n.left) + 'px');
+      pill.style.setProperty('--pill-w', r.width + 'px');
+    }
+
+    links.forEach(function (a) {
+      a.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') moveTo(a); });
+      a.addEventListener('focus', function () { moveTo(a); });
+      a.addEventListener('blur', function () { moveTo(current); });
+    });
+    nav.addEventListener('pointerleave', function () { moveTo(current); });
+
+    function place() { moveTo(current); }
+    place();
+    root.classList.add('has-pill');
+    window.addEventListener('resize', place);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+  }
+
+  /* ---------- Small-screen menu sheet ---------- */
+  function initMenu() {
+    var toggle = $('.nav-toggle');
+    var sheet = $('#menu-sheet');
+    if (!toggle || !sheet) return;
+
+    function isOpen() { return toggle.getAttribute('aria-expanded') === 'true'; }
     function setOpen(open, returnFocus) {
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      nav.classList.toggle('is-open', open);
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      sheet.hidden = !open;
+      if (open && motionOK()) {
+        window.gsap.fromTo($$('li, .menu-sheet__actions', sheet), { y: 14, opacity: 0 },
+          { y: 0, opacity: 1, duration: .5, stagger: .05, ease: 'power3.out', clearProps: 'all' });
+      }
       if (!open && returnFocus) toggle.focus();
     }
 
-    toggle.addEventListener('click', function () {
-      setOpen(toggle.getAttribute('aria-expanded') !== 'true', false);
-    });
-
+    toggle.addEventListener('click', function () { setOpen(!isOpen(), false); });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
-        setOpen(false, true);
-      }
+      if (e.key === 'Escape' && isOpen()) setOpen(false, true);
     });
-
     document.addEventListener('click', function (e) {
-      if (toggle.getAttribute('aria-expanded') !== 'true') return;
-      if (nav.contains(e.target) || toggle.contains(e.target)) return;
+      if (!isOpen() || sheet.contains(e.target) || toggle.contains(e.target)) return;
       setOpen(false, true);
+    });
+    window.matchMedia('(min-width: 820px)').addEventListener('change', function (e) {
+      if (e.matches && isOpen()) setOpen(false, false);
     });
   }
 
-  /* ---------- 2. Before/after slider ---------- */
+  /* ---------- Before/after slider ---------- */
+  var sliders = [];
   function initSliders() {
-    var sliders = document.querySelectorAll('[data-ba]');
-    Array.prototype.forEach.call(sliders, function (ba) {
-      var range = ba.querySelector('.ba__range');
+    $$('[data-ba]').forEach(function (ba) {
+      var range = $('.ba__range', ba);
       if (!range) return;
       range.hidden = false;
-
-      var THUMB = 44; // must match --thumb in styles.css
+      var THUMB = 44; // matches --thumb in styles.css
+      var touched = false;
 
       function update() {
         var v = Number(range.value);
         ba.style.setProperty('--p', String(v / 100));
         range.setAttribute('aria-valuetext', 'Showing ' + (100 - v) + '% after');
       }
-
-      function setFromX(clientX) {
-        var rect = ba.getBoundingClientRect();
-        var v = ((clientX - rect.left - THUMB / 2) / (rect.width - THUMB)) * 100;
-        range.value = String(Math.max(0, Math.min(100, Math.round(v))));
-        update();
+      function set(v) { range.value = String(Math.max(0, Math.min(100, Math.round(v)))); update(); }
+      function setFromX(x) {
+        var r = ba.getBoundingClientRect();
+        set(((x - r.left - THUMB / 2) / (r.width - THUMB)) * 100);
       }
 
-      range.addEventListener('input', update);
+      range.addEventListener('input', function () { touched = true; update(); });
+      range.addEventListener('keydown', function () { touched = true; });
 
-      // Pointer support on top of the native input, so a tap or drag
-      // anywhere on the image moves the handle (iOS only drags the thumb).
       var dragging = false;
       range.addEventListener('pointerdown', function (e) {
         if (e.pointerType === 'mouse' && e.button !== 0) return;
+        touched = true;
         dragging = true;
         setFromX(e.clientX);
         if (range.setPointerCapture) range.setPointerCapture(e.pointerId);
       });
-      range.addEventListener('pointermove', function (e) {
-        if (dragging) setFromX(e.clientX);
+      range.addEventListener('pointermove', function (e) { if (dragging) setFromX(e.clientX); });
+      ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (t) {
+        range.addEventListener(t, function () { dragging = false; });
       });
-      function stop() { dragging = false; }
-      range.addEventListener('pointerup', stop);
-      range.addEventListener('pointercancel', stop);
-      range.addEventListener('lostpointercapture', stop);
 
       update();
+      sliders.push({ el: ba, set: set, range: range, touched: function () { return touched; } });
     });
   }
 
-  /* ---------- 3. Results filter ---------- */
-  function initFilter() {
-    var chips = document.querySelectorAll('.chip[data-filter]');
-    var cards = document.querySelectorAll('.card[data-service]');
-    var status = document.getElementById('filter-status');
-    if (!chips.length || !cards.length) return;
+  // A one-time sweep so people see the slider moves. Stops if they touch it.
+  function sweepSlider(s, delay) {
+    var gsap = window.gsap;
+    var o = { v: 50 };
+    gsap.timeline({ delay: delay || 0 })
+      .to(o, { v: 30, duration: .9, ease: 'power2.inOut', onUpdate: tick })
+      .to(o, { v: 68, duration: 1.1, ease: 'power2.inOut', onUpdate: tick })
+      .to(o, { v: 50, duration: .8, ease: 'power2.inOut', onUpdate: tick });
+    function tick() { if (!s.touched()) s.set(o.v); else this.kill(); }
+  }
 
+  /* ---------- Marquee of job photos ---------- */
+  function initMarquee() {
+    $$('.marquee').forEach(function (m) {
+      var track = $('.marquee__track', m);
+      var group = $('.marquee__group', track);
+      var toggle = $('.marquee-toggle');
+      if (!group) return;
+      if (reduceMotion.matches) return; // stays a static, scrollable strip
+
+      function build() {
+        $$('.marquee__group[aria-hidden]', track).forEach(function (g) { g.remove(); });
+        var clone = group.cloneNode(true);
+        clone.setAttribute('aria-hidden', 'true');
+        $$('img', clone).forEach(function (img) { img.alt = ''; img.removeAttribute('loading'); });
+        track.appendChild(clone);
+        var speed = Number(m.getAttribute('data-speed')) || 40;
+        track.style.setProperty('--dur', (group.scrollWidth / speed).toFixed(1) + 's');
+        m.classList.add('is-running');
+      }
+      var imgs = $$('img', group);
+      imgs.forEach(function (i) { i.removeAttribute('loading'); });
+      Promise.all(imgs.map(function (i) {
+        return i.complete ? 0 : new Promise(function (r) { i.onload = i.onerror = r; });
+      })).then(build);
+
+      if (toggle) {
+        toggle.hidden = false;
+        toggle.addEventListener('click', function () {
+          var paused = m.classList.toggle('is-paused');
+          toggle.setAttribute('aria-pressed', paused ? 'true' : 'false');
+          toggle.classList.toggle('is-paused', paused);
+          $('.marquee-toggle__label', toggle).textContent = paused ? 'Play' : 'Pause';
+        });
+      }
+    });
+  }
+
+  /* ---------- Segmented pill slider ---------- */
+  function placeSeg(seg, item) {
+    var pill = $('.segmented__pill', seg);
+    if (!pill || !item) return;
+    pill.style.setProperty('--seg-x', item.offsetLeft + 'px');
+    pill.style.setProperty('--seg-y', item.offsetTop + 'px');
+    pill.style.setProperty('--seg-w', item.offsetWidth + 'px');
+    pill.style.setProperty('--seg-h', item.offsetHeight + 'px');
+    seg.classList.add('has-seg');
+  }
+  function activeItem(seg) {
+    return $('.segmented__item[aria-pressed="true"], .segmented__item.is-active', seg);
+  }
+  function initSegmented() {
+    var segs = $$('.segmented');
+    function placeAll() { segs.forEach(function (s) { placeSeg(s, activeItem(s)); }); }
+    placeAll();
+    window.addEventListener('resize', placeAll);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeAll);
+  }
+
+  /* ---------- Services: jump bar follows the section in view ---------- */
+  function initJumpbar() {
+    var seg = $('.jumpbar .segmented');
+    if (!seg) return;
+    var items = $$('.segmented__item', seg);
+    var sections = items.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+
+    function setActive(i) {
+      items.forEach(function (a, j) {
+        a.classList.toggle('is-active', i === j);
+        if (i === j) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+      });
+      placeSeg(seg, items[i]);
+      var it = items[i];
+      if (seg.scrollWidth > seg.clientWidth) seg.scrollTo({ left: it.offsetLeft - 24, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+    }
+
+    if (!('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) setActive(sections.indexOf(e.target));
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    sections.forEach(function (s) { if (s) io.observe(s); });
+  }
+
+  /* ---------- Results filter (segmented, with Flip) ---------- */
+  function initFilter() {
+    var chips = $$('[data-filter]');
+    var cards = $$('.card[data-service]');
+    var status = $('#filter-status');
+    if (!chips.length || !cards.length) return;
+    var seg = chips[0].closest('.segmented');
     var nouns = { all: 'results', carpet: 'carpet results', couches: 'couch results', rugs: 'rug results', mattresses: 'mattress results' };
 
-    // Hide any chip with no photos behind it yet (rugs and mattresses until
-    // the client sends them). Adding a card with that data-service brings it back.
-    Array.prototype.forEach.call(chips, function (chip) {
-      var f = chip.getAttribute('data-filter');
-      if (f === 'all') return;
-      var n = document.querySelectorAll('.card[data-service="' + f + '"]').length;
-      if (!n) chip.parentElement.hidden = true;
+    // Hide filters with no photos behind them yet (rugs, mattresses).
+    chips.forEach(function (c) {
+      var f = c.getAttribute('data-filter');
+      if (f !== 'all' && !$$('.card[data-service="' + f + '"]').length) c.parentElement.hidden = true;
     });
 
-    Array.prototype.forEach.call(chips, function (chip) {
+    chips.forEach(function (chip) {
       chip.addEventListener('click', function () {
         var f = chip.getAttribute('data-filter');
+        chips.forEach(function (c) { c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
+        placeSeg(seg, chip);
+
+        var useFlip = motionOK() && window.Flip;
+        var state = useFlip ? window.Flip.getState(cards) : null;
         var shown = 0;
-        Array.prototype.forEach.call(chips, function (c) {
-          c.setAttribute('aria-pressed', c === chip ? 'true' : 'false');
-        });
-        Array.prototype.forEach.call(cards, function (card) {
+        cards.forEach(function (card) {
           var match = f === 'all' || card.getAttribute('data-service') === f;
           card.hidden = !match;
           if (match) shown++;
         });
+        if (useFlip) {
+          window.Flip.from(state, {
+            duration: .65,
+            ease: 'power3.inOut',
+            absolute: true,
+            onEnter: function (els) { return window.gsap.fromTo(els, { opacity: 0, scale: .92 }, { opacity: 1, scale: 1, duration: .5, ease: 'power3.out' }); }
+          });
+        }
         if (status) status.textContent = 'Showing ' + shown + ' ' + (nouns[f] || 'results');
       });
     });
   }
 
-  /* ---------- 4. Lightbox ---------- */
+  /* ---------- Lightbox ---------- */
   function initLightbox() {
-    var box = document.getElementById('lightbox');
-    var openers = document.querySelectorAll('.card__open');
+    var box = $('#lightbox');
+    var openers = $$('.card__open');
     if (!box || !openers.length) return;
-
-    var stage = box.querySelector('.lightbox__stage');
-    var title = box.querySelector('#lightbox-title');
-    var count = box.querySelector('.lightbox__count');
-    var closeBtn = box.querySelector('.lightbox__close');
-    var prevBtn = box.querySelector('.lightbox__prev');
-    var nextBtn = box.querySelector('.lightbox__next');
+    var dialog = $('.lightbox__dialog', box);
+    var stage = $('.lightbox__stage', box);
+    var title = $('#lightbox-title', box);
+    var count = $('.lightbox__count', box);
+    var closeBtn = $('.lightbox__close', box);
+    var prevBtn = $('.lightbox__prev', box);
+    var nextBtn = $('.lightbox__next', box);
     var current = null;
     var lastOpener = null;
 
-    function visibleOpeners() {
-      return Array.prototype.filter.call(openers, function (o) {
-        return !o.closest('.card').hidden;
-      });
-    }
+    function visible() { return openers.filter(function (o) { return !o.closest('.card').hidden; }); }
 
-    function render(opener) {
+    function render(opener, dir) {
       var card = opener.closest('.card');
       stage.innerHTML = '';
-      Array.prototype.forEach.call(card.querySelectorAll('.card__img'), function (imgWrap) {
+      $$('.card__img', card).forEach(function (wrap) {
         var fig = document.createElement('figure');
         fig.className = 'lightbox__fig';
-        var clone = imgWrap.cloneNode(true);
-        // Move the picture and tag out of the cropped card frame.
-        Array.prototype.forEach.call(clone.childNodes, function (n) { fig.appendChild(n.cloneNode(true)); });
-        Array.prototype.forEach.call(fig.querySelectorAll('img'), function (img) { img.removeAttribute('loading'); });
+        Array.prototype.forEach.call(wrap.childNodes, function (n) { fig.appendChild(n.cloneNode(true)); });
+        $$('img', fig).forEach(function (img) { img.removeAttribute('loading'); });
         stage.appendChild(fig);
       });
-      var caption = card.querySelector('.card__caption strong');
-      title.textContent = caption ? caption.textContent : '';
-      var list = visibleOpeners();
+      var cap = $('.card__caption strong', card);
+      title.textContent = cap ? cap.textContent : '';
+      var list = visible();
       count.textContent = (list.indexOf(opener) + 1) + ' of ' + list.length;
-      var single = list.length < 2;
-      prevBtn.hidden = single;
-      nextBtn.hidden = single;
+      prevBtn.hidden = nextBtn.hidden = list.length < 2;
       current = opener;
+      if (dir && motionOK()) {
+        window.gsap.fromTo($$('.lightbox__fig', stage), { x: 40 * dir, opacity: 0 }, { x: 0, opacity: 1, duration: .45, stagger: .05, ease: 'power3.out' });
+      }
     }
 
     function open(opener) {
@@ -169,30 +313,48 @@
       box.hidden = false;
       document.body.classList.add('is-locked');
       closeBtn.focus();
+      if (motionOK()) {
+        // The dialog grows out of the card that was opened.
+        var o = opener.getBoundingClientRect();
+        var d = dialog.getBoundingClientRect();
+        window.gsap.fromTo(box, { opacity: 0 }, { opacity: 1, duration: .3, ease: 'power2.out' });
+        window.gsap.fromTo(dialog, {
+          x: (o.left + o.width / 2) - (d.left + d.width / 2),
+          y: (o.top + o.height / 2) - (d.top + d.height / 2),
+          scale: Math.max(.2, o.width / d.width),
+          opacity: .4
+        }, { x: 0, y: 0, scale: 1, opacity: 1, duration: .6, ease: 'expo.out', clearProps: 'transform,opacity' });
+      }
     }
 
-    function close() {
+    function finishClose() {
       box.hidden = true;
       document.body.classList.remove('is-locked');
       stage.innerHTML = '';
       if (lastOpener) lastOpener.focus();
     }
-
-    function step(dir) {
-      var list = visibleOpeners();
-      if (list.length < 2) return;
-      var i = list.indexOf(current);
-      render(list[(i + dir + list.length) % list.length]);
+    function close() {
+      if (motionOK()) {
+        window.gsap.to(dialog, { scale: .94, opacity: 0, duration: .22, ease: 'power2.in' });
+        window.gsap.to(box, { opacity: 0, duration: .25, ease: 'power2.in', onComplete: function () {
+          window.gsap.set([box, dialog], { clearProps: 'all' });
+          finishClose();
+        } });
+      } else {
+        finishClose();
+      }
     }
 
-    Array.prototype.forEach.call(openers, function (o) {
-      o.addEventListener('click', function () { open(o); });
-    });
+    function step(dir) {
+      var list = visible();
+      if (list.length < 2) return;
+      render(list[(list.indexOf(current) + dir + list.length) % list.length], dir);
+    }
+
+    openers.forEach(function (o) { o.addEventListener('click', function () { open(o); }); });
     closeBtn.addEventListener('click', close);
     prevBtn.addEventListener('click', function () { step(-1); });
     nextBtn.addEventListener('click', function () { step(1); });
-
-    // Click on the dark backdrop closes.
     box.addEventListener('click', function (e) { if (e.target === box) close(); });
 
     box.addEventListener('keydown', function (e) {
@@ -200,30 +362,25 @@
       if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); return; }
       if (e.key === 'ArrowRight') { e.preventDefault(); step(1); return; }
       if (e.key === 'Tab') {
-        var focusable = Array.prototype.filter.call(
-          box.querySelectorAll('button:not([hidden]), [href], [tabindex]:not([tabindex="-1"])'),
-          function (el) { return el.offsetParent !== null; }
-        );
-        if (!focusable.length) return;
-        var first = focusable[0];
-        var last = focusable[focusable.length - 1];
-        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        var f = $$('button, [href], [tabindex]:not([tabindex="-1"])', box).filter(function (el) {
+          return !el.hidden && el.offsetParent !== null;
+        });
+        if (!f.length) return;
+        if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+        else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
       }
     });
   }
 
-  /* ---------- 5. Smooth scroll for on-page anchors ---------- */
+  /* ---------- Smooth scroll for on-page anchors ---------- */
   function initSmoothScroll() {
     document.addEventListener('click', function (e) {
       var link = e.target.closest ? e.target.closest('a[href^="#"]') : null;
       if (!link) return;
       var id = link.getAttribute('href').slice(1);
-      if (!id) return;
-      var target = document.getElementById(id);
+      var target = id && document.getElementById(id);
       if (!target) return;
       e.preventDefault();
-      // Reduced motion: an instant jump, no smooth scrolling at all.
       target.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'start' });
       if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
       target.focus({ preventScroll: true });
@@ -231,37 +388,141 @@
     });
   }
 
-  /* ---------- 6. Scroll reveal ---------- */
-  function initReveal() {
-    if (reduceMotion.matches || !('IntersectionObserver' in window)) return;
-    var items = document.querySelectorAll('[data-reveal]');
-    if (!items.length) return;
-    root.classList.add('reveal-ready');
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          io.unobserve(entry.target);
+  /* ---------- Copy the phone number ---------- */
+  function initCopy() {
+    $$('.copy-btn[data-copy]').forEach(function (btn) {
+      var status = $('[data-copy-status]', btn.closest('.call-panel') || document);
+      var timer;
+      btn.hidden = false;
+      function done(ok) {
+        if (status) status.textContent = ok ? 'Phone number copied' : 'Could not copy. The number is 0405 084 108.';
+        if (status) status.classList.toggle('is-shown', !ok);
+        if (!ok) return;
+        btn.classList.add('is-copied');
+        clearTimeout(timer);
+        timer = setTimeout(function () { btn.classList.remove('is-copied'); if (status) status.textContent = ''; }, 1800);
+      }
+      btn.addEventListener('click', function () {
+        var text = btn.getAttribute('data-copy');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+        } else {
+          done(false);
         }
       });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    Array.prototype.forEach.call(items, function (el) { io.observe(el); });
+    });
+  }
+
+  /* ---------- Magnetic primary call button (desktop pointers only) ---------- */
+  function initMagnetic() {
+    if (!canHover.matches || !motionOK()) return;
+    $$('.btn--magnetic').forEach(function (btn) {
+      var xTo = window.gsap.quickTo(btn, 'x', { duration: .5, ease: 'power3.out' });
+      var yTo = window.gsap.quickTo(btn, 'y', { duration: .5, ease: 'power3.out' });
+      btn.addEventListener('pointermove', function (e) {
+        var r = btn.getBoundingClientRect();
+        xTo((e.clientX - r.left - r.width / 2) * .22);
+        yTo((e.clientY - r.top - r.height / 2) * .3);
+      });
+      btn.addEventListener('pointerleave', function () { xTo(0); yTo(0); });
+    });
+  }
+
+  /* ---------- GSAP choreography (only when motion is allowed) ---------- */
+  function initMotion() {
+    var gsap = window.gsap;
+    if (!gsap || reduceMotion.matches) {
+      root.classList.remove('motion');
+      $$('.steps li').forEach(function (li) { li.classList.add('is-reached'); });
+      return;
+    }
+    var ST = window.ScrollTrigger;
+    if (ST) gsap.registerPlugin(ST);
+    if (window.Flip) gsap.registerPlugin(window.Flip);
+
+    var hero = $$('[data-in="hero"]');
+    var frame = $('[data-in="hero-frame"]');
+    var tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
+
+    // Nav drops in.
+    tl.from('.nav-shell', { y: -24, opacity: 0, duration: .9 }, 0);
+
+    // Copy rises out of a blur, in reading order.
+    if (hero.length) {
+      tl.fromTo(hero, { opacity: 0, y: 28, filter: 'blur(10px)' },
+        { opacity: 1, y: 0, filter: 'blur(0px)', duration: 1.1, stagger: .09, clearProps: 'filter,transform' }, .15);
+    }
+
+    // Signature: the photo window opens from a hairline, like a slit of light.
+    if (frame) {
+      var ba = $('.ba', frame);
+      gsap.set(frame, { opacity: 1 });
+      tl.fromTo(ba, { clipPath: 'inset(49.6% 0% 49.6% 0% round 32px)' },
+        { clipPath: 'inset(0% 0% 0% 0% round 32px)', duration: 1.4, ease: 'expo.inOut', clearProps: 'clipPath' }, .25)
+        .from($$('.ba__label, .ba__handle', ba), { opacity: 0, duration: .6, stagger: .08 }, 1.3)
+        .from($('.ba__caption', frame), { opacity: 0, y: 10, duration: .7 }, 1.4);
+      if (sliders[0]) sweepSlider(sliders[0], 2.1);
+      if (ST) {
+        gsap.to(ba, { yPercent: -6, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+      }
+    }
+
+    // Count-ups: the real value is in the HTML; animate from zero once.
+    $$('[data-count]').forEach(function (el, i) {
+      var to = parseFloat(el.getAttribute('data-count'));
+      var dec = Number(el.getAttribute('data-decimals') || 0);
+      var o = { v: 0 };
+      gsap.to(o, { v: to, duration: 1.6 + i * .1, delay: .9 + i * .1, ease: 'power3.out',
+        onUpdate: function () { el.textContent = o.v.toFixed(dec); },
+        onComplete: function () { el.textContent = to.toFixed(dec); } });
+    });
+
+    if (!ST) { root.classList.remove('motion'); return; }
+
+    // Sections below the hero: one quiet blur-rise each, in batches.
+    var reveal = $$('[data-in]:not([data-in="hero"]):not([data-in="hero-frame"])');
+    gsap.set(reveal, { opacity: 0, y: 34, filter: 'blur(8px)' });
+    ST.batch(reveal, {
+      start: 'top 88%',
+      once: true,
+      onEnter: function (batch) {
+        gsap.to(batch, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 1, stagger: .09, ease: 'expo.out', clearProps: 'filter,transform' });
+      }
+    });
+
+    // How it works: the rail fills as you read, each step lights up.
+    var steps = $('.steps-wrap');
+    if (steps) {
+      var fill = $('.steps__fill', steps);
+      gsap.fromTo(fill, { scaleY: 0 }, { scaleY: 1, ease: 'none',
+        scrollTrigger: { trigger: steps, start: 'top 70%', end: 'bottom 65%', scrub: .6 } });
+      $$('.steps li', steps).forEach(function (li) {
+        ST.create({ trigger: li, start: 'top 68%', onEnter: function () { li.classList.add('is-reached'); }, onLeaveBack: function () { li.classList.remove('is-reached'); } });
+      });
+    }
+
+    root.classList.remove('motion');
+    window.addEventListener('load', function () { ST.refresh(); });
   }
 
   function init() {
-    initNav();
+    initHeader();
+    initNavPill();
+    initMenu();
     initSliders();
+    initMarquee();
+    initSegmented();
+    initJumpbar();
     initFilter();
     initLightbox();
     initSmoothScroll();
-    initReveal();
+    initCopy();
+    initMotion();
+    initMagnetic();
   }
 
-  // Loaded in <head> so the .js class is set before first paint (no flash
-  // of the no-JS slider layout); everything else waits for the DOM.
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-  } else {
-    init();
-  }
+  // Loaded in <head> so .js/.motion are set before first paint. GSAP files
+  // are deferred and run before DOMContentLoaded, so they are ready here.
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
 })();

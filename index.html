@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SL Cleaning Services | Carpet, Couch &amp; Mattress Steam Cleaning, Logan</title>
   <meta name="description" content="Mobile carpet, couch, rug and mattress steam cleaning in Logan, Brisbane and surrounding areas. 4.9 stars from 133 Google reviews. Call or text 0405 084 108.">
+  <meta name="theme-color" content="#062B3C">
 
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png">
@@ -26,9 +27,11 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,800..900&amp;family=Atkinson+Hyperlegible:wght@400;700&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,500..900&amp;family=Atkinson+Hyperlegible:wght@400;700&amp;display=swap">
   <link rel="stylesheet" href="styles.css">
   <script src="main.js"></script>
+  <script src="vendor/gsap.min.js" defer></script>
+  <script src="vendor/ScrollTrigger.min.js" defer></script>
 
   <!-- No street address, ABN, opening hours or aggregateRating, on purpose (brief 4.10). -->
   <script type="application/ld+json">
@@ -54,37 +57,63 @@
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
-    <div class="wrap site-header__inner">
+    <div class="nav-shell glass">
       <!-- FALLBACK WORDMARK: no real logo exists yet. Replace if the client supplies one. -->
-      <!-- Note: the Google profile shows two different logos (a gold swallow "SL" avatar with another phone number, and a blue house/spray-wand logo inside a flyer). Neither exists as a clean file, so this wordmark stands in until the client confirms one. -->
+      <!-- Note: the Google profile shows two different logos (a gold swallow "SL" avatar with another phone number, and a blue house/spray-wand logo inside a flyer). Neither exists as a clean file, so this mark stands in until the client confirms one. -->
       <a class="wordmark" href="index.html" aria-label="SL Cleaning Services, home">
-        <span class="wordmark__tab">SL</span><span class="wordmark__text">Cleaning Services</span>
+        <span class="wordmark__tab" aria-hidden="true">SL</span><span class="wordmark__text">Cleaning Services</span>
       </a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
-        <span class="nav-toggle__bars" aria-hidden="true"></span>Menu
-      </button>
-      <nav class="site-nav" id="site-nav" aria-label="Main">
-        <ul>
+      <nav class="site-nav" aria-label="Main">
+        <span class="nav-pill" aria-hidden="true"></span>
+        <ul class="site-nav__list">
           <li><a href="index.html" aria-current="page">Home</a></li>
           <li><a href="services.html">Services</a></li>
           <li><a href="results.html">Results</a></li>
         </ul>
       </nav>
       <a class="btn btn--call header-call" href="tel:+61405084108">Call <span class="phone">0405 084 108</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-sheet" aria-label="Open menu">
+        <span class="nav-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+      <div class="menu-sheet glass" id="menu-sheet" hidden>
+        <ul>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="results.html">Results</a></li>
+        </ul>
+        <div class="menu-sheet__actions">
+          <a class="btn btn--call" href="tel:+61405084108">Call</a>
+          <a class="btn btn--call" href="sms:+61405084108">Text</a>
+        </div>
+      </div>
     </div>
   </header>
 
   <main id="main">
 
-    <!-- 1. Hero: the before/after slider -->
-    <section class="hero" aria-labelledby="hero-title">
+    <!-- 1. Hero: the before/after slider in a window that opens from a hairline -->
+    <section class="hero on-dark" aria-labelledby="hero-title">
       <div class="wrap hero__grid">
-        <div class="hero__title">
-          <h1 id="hero-title">Carpet, couch, rug and mattress steam cleaning in Logan.</h1>
-          <p class="hero__lead">We come to your place. Call or text for a quote.</p>
+        <div class="hero__copy">
+          <p class="hero__chip glass glass--dark" data-in="hero">
+            <span class="hero__chip-dot" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg></span>
+            Mobile service · Logan, Brisbane &amp; surrounding areas
+          </p>
+          <h1 id="hero-title">
+            <span class="line" data-in="hero">Carpet, couch, rug</span>
+            <span class="line" data-in="hero">and mattress steam</span>
+            <span class="line" data-in="hero">cleaning in Logan.</span>
+          </h1>
+          <p class="hero__lead" data-in="hero">We come to your place. Call or text for a quote.</p>
+          <div class="hero__actions" data-in="hero">
+            <a class="btn btn--call btn--magnetic" href="tel:+61405084108">Call <span class="phone">0405 084 108</span></a>
+            <a class="btn btn--glass glass glass--dark" href="results.html">See more results
+              <span class="btn__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M13.2 5.2 20 12l-6.8 6.8-1.4-1.4 4.4-4.4H4v-2h12.2l-4.4-4.4z"/></svg></span>
+            </a>
+          </div>
         </div>
 
-        <figure class="hero__slider">
+        <figure class="hero__slider" data-in="hero-frame">
           <div class="ba" data-ba>
             <!-- Plain-flow order without JS: after first, before underneath. -->
             <div class="ba__layer ba__layer--after">
@@ -93,7 +122,7 @@
                 <img src="images/featured/couch-blue-corner-lounge-seats-after.jpg" width="486" height="348" fetchpriority="high"
                      alt="The same light blue lounge after cleaning: seat cushions evenly coloured with no water mark, back cushions propped up to dry.">
               </picture>
-              <span class="ba__label ba__label--after">After</span>
+              <span class="ba__label ba__label--after glass">After</span>
             </div>
             <div class="ba__layer ba__layer--before">
               <picture>
@@ -101,56 +130,74 @@
                 <img src="images/featured/couch-blue-corner-lounge-stain-before.jpg" width="486" height="348"
                      alt="Light blue fabric lounge before cleaning, with a large brown water mark across the left seat cushion.">
               </picture>
-              <span class="ba__label ba__label--before">Before</span>
+              <span class="ba__label ba__label--before glass">Before</span>
             </div>
             <input class="ba__range" type="range" min="0" max="100" step="1" value="50"
                    aria-label="Drag to compare before and after cleaning" aria-valuetext="Showing 50% after" hidden>
             <span class="ba__handle" aria-hidden="true">
-              <span class="ba__knob"><svg viewBox="0 0 24 24" focusable="false"><path d="M9.5 6 3.5 12l6 6V6Zm5 0v12l6-6-6-6Z"/></svg></span>
+              <span class="ba__knob glass"><svg viewBox="0 0 24 24" focusable="false"><path d="M9.5 6 3.5 12l6 6V6Zm5 0v12l6-6-6-6Z"/></svg></span>
             </span>
           </div>
-          <figcaption class="ba__caption">A light blue corner lounge with a water mark on the seat. Same lounge, same room.</figcaption>
+          <figcaption class="ba__caption">A light blue corner lounge with a water mark on the seat. Same lounge, same room. Drag to compare.</figcaption>
         </figure>
 
-        <div class="hero__actions">
-          <a class="btn btn--call" href="tel:+61405084108">Call <span class="phone">0405 084 108</span></a>
-          <a class="btn btn--plain" href="results.html">See more results</a>
-          <p class="hero__note">Prefer to text? <a href="sms:+61405084108">Send a text to <span class="phone">0405 084 108</span></a></p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. Proof strip -->
-    <section class="proof" aria-label="About SL Cleaning Services">
-      <div class="wrap">
-        <ul class="proof__list">
-          <li class="proof__item">
+        <ul class="proof hero__proof" aria-label="About SL Cleaning Services">
+          <li class="proof__item glass glass--dark" data-in="hero">
             <!-- Rating checked 8 Dec 2026. Update before launch. -->
-            <p class="proof__big"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17.4l-6.1 3.5 1.5-6.8-5.2-4.6 6.9-.7z"/></svg>4.9 on Google</p>
-            <p class="proof__small"><a href="https://www.google.com/maps/place/Sl+Cleaning+Services/@-27.7128506,153.1152575,17z/data=!4m6!3m5!1s0x6b9141c40a064b31:0xbb084e8c7c2f5e49">133 reviews</a></p>
+            <p class="proof__big"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17.4l-6.1 3.5 1.5-6.8-5.2-4.6 6.9-.7z"/></svg><span data-count="4.9" data-decimals="1">4.9</span></p>
+            <p class="proof__small">on Google, from <a href="https://www.google.com/maps/place/Sl+Cleaning+Services/@-27.7128506,153.1152575,17z/data=!4m6!3m5!1s0x6b9141c40a064b31:0xbb084e8c7c2f5e49">133 reviews</a></p>
           </li>
-          <li class="proof__item">
+          <li class="proof__item glass glass--dark" data-in="hero">
             <!-- Google's own "5+ years in business" badge. Switch to "Since 2020" only once the client confirms the founding year (4.12, item 4). -->
-            <p class="proof__big">5+ years</p>
+            <p class="proof__big"><span data-count="5">5</span>+ yrs</p>
             <p class="proof__small">in business, based in Logan Reserve</p>
           </li>
-          <li class="proof__item">
-            <p class="proof__big">We come to you</p>
-            <p class="proof__small">Logan, Brisbane and surrounding areas</p>
+          <li class="proof__item glass glass--dark" data-in="hero">
+            <p class="proof__big">Mobile</p>
+            <p class="proof__small">We come to you, across Logan and Brisbane</p>
           </li>
         </ul>
       </div>
     </section>
 
+    <!-- 2. Moving strip of real job photos (pauses on hover, has a pause button, static under reduced motion) -->
+    <section class="strip" aria-labelledby="strip-title">
+      <div class="wrap strip__head" data-in>
+        <div>
+          <span class="eyebrow">Straight from the job</span>
+          <h2 id="strip-title">Real jobs, photographed on the day.</h2>
+        </div>
+        <button class="marquee-toggle glass" type="button" aria-pressed="false" hidden>
+          <svg class="marquee-toggle__pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+          <svg class="marquee-toggle__play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"/></svg>
+          <span class="marquee-toggle__label">Pause</span>
+        </button>
+      </div>
+      <div class="marquee" data-speed="38">
+        <div class="marquee__track">
+          <ul class="marquee__group">
+            <li><picture><source type="image/webp" srcset="images/featured/carpet-beige-living-room-wand-stripes-after.webp"><img src="images/featured/carpet-beige-living-room-wand-stripes-after.jpg" width="486" height="608" loading="lazy" alt="Beige living room carpet with fresh wand stripes."></picture><span class="marquee__tag glass">After</span></li>
+            <li><picture><source type="image/webp" srcset="images/results/couch-cream-fabric-cushion-halfway.webp"><img src="images/results/couch-cream-fabric-cushion-halfway.jpg" width="486" height="812" loading="lazy" alt="Cream couch cushion with one cleaned square, visibly lighter."></picture><span class="marquee__tag glass">Halfway</span></li>
+            <li><picture><source type="image/webp" srcset="images/results/couch-blue-corner-lounge-shutters-before.webp"><img src="images/results/couch-blue-corner-lounge-shutters-before.jpg" width="486" height="348" loading="lazy" alt="Light blue corner lounge by plantation shutters, before cleaning."></picture><span class="marquee__tag glass">Before</span></li>
+            <li><picture><source type="image/webp" srcset="images/featured/couch-beige-suede-chaise-after.webp"><img src="images/featured/couch-beige-suede-chaise-after.jpg" width="240" height="448" loading="lazy" alt="Beige suede chaise, evenly coloured after cleaning."></picture><span class="marquee__tag glass">After</span></li>
+            <li><picture><source type="image/webp" srcset="images/results/carpet-grey-wand-stripes-halfway.webp"><img src="images/results/carpet-grey-wand-stripes-halfway.jpg" width="486" height="348" loading="lazy" alt="Grey carpet with a clear line where cleaning stops."></picture><span class="marquee__tag glass">Halfway</span></li>
+            <li><picture><source type="image/webp" srcset="images/featured/couch-blue-corner-lounge-after.webp"><img src="images/featured/couch-blue-corner-lounge-after.jpg" width="486" height="348" loading="lazy" alt="Light blue corner lounge after cleaning, cushions up to dry."></picture><span class="marquee__tag glass">After</span></li>
+            <li><picture><source type="image/webp" srcset="images/featured/couch-beige-fabric-cushion-halfway.webp"><img src="images/featured/couch-beige-fabric-cushion-halfway.jpg" width="486" height="812" loading="lazy" alt="Beige couch cushion mid-clean, upholstery tool in hand."></picture><span class="marquee__tag glass">Halfway</span></li>
+            <li><picture><source type="image/webp" srcset="images/featured/carpet-grey-wand-halfway.webp"><img src="images/featured/carpet-grey-wand-halfway.jpg" width="900" height="1200" loading="lazy" alt="Grey carpet mid-clean, steel wand in the corner."></picture><span class="marquee__tag glass">Halfway</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
     <!-- 3. What we clean -->
     <section class="section" aria-labelledby="clean-title">
-      <div class="wrap" data-reveal>
-        <div class="section__head">
+      <div class="wrap">
+        <div class="section__head" data-in>
           <span class="eyebrow">What we clean</span>
           <h2 id="clean-title">Four jobs, done at your place.</h2>
         </div>
         <ul class="tiles">
-          <li>
+          <li data-in>
             <article class="tile">
               <div class="tile__media">
                 <picture>
@@ -158,14 +205,16 @@
                   <img src="images/featured/carpet-beige-living-room-wand-stripes-after.jpg" width="486" height="608" loading="lazy"
                        alt="Beige carpet in a living room after steam cleaning, with straight light and dark wand stripes across the floor.">
                 </picture>
+                <span class="tag glass">After</span>
               </div>
               <div class="tile__body">
                 <h3><a class="tile__link" href="services.html#carpet">Carpet</a></h3>
                 <p>Bedrooms, living areas and wardrobes. Handy when you're moving out.</p>
+                <span class="tile__go" aria-hidden="true">Carpet cleaning <svg viewBox="0 0 24 24"><path d="M13.2 5.2 20 12l-6.8 6.8-1.4-1.4 4.4-4.4H4v-2h12.2l-4.4-4.4z"/></svg></span>
               </div>
             </article>
           </li>
-          <li>
+          <li data-in>
             <article class="tile">
               <div class="tile__media">
                 <picture>
@@ -173,14 +222,16 @@
                   <img src="images/featured/couch-blue-corner-lounge-after.jpg" width="486" height="348" loading="lazy"
                        alt="Light blue fabric corner lounge after cleaning, chaise and seats evenly coloured, back cushions standing up to dry.">
                 </picture>
+                <span class="tag glass">After</span>
               </div>
               <div class="tile__body">
                 <h3><a class="tile__link" href="services.html#couches">Couches &amp; lounges</a></h3>
                 <p>Fabric lounges, corner lounges and chaises. One of our most-requested jobs.</p>
+                <span class="tile__go" aria-hidden="true">Couch cleaning <svg viewBox="0 0 24 24"><path d="M13.2 5.2 20 12l-6.8 6.8-1.4-1.4 4.4-4.4H4v-2h12.2l-4.4-4.4z"/></svg></span>
               </div>
             </article>
           </li>
-          <li>
+          <li data-in>
             <article class="tile">
               <!-- PHOTO NEEDED: no rug photo supplied yet. Swap this panel for a real rug "after" photo when the client sends one. -->
               <div class="tile__media">
@@ -191,10 +242,11 @@
               <div class="tile__body">
                 <h3><a class="tile__link" href="services.html#rugs">Rugs</a></h3>
                 <p>Rugs cleaned at your place. Tell us the size when you call.</p>
+                <span class="tile__go" aria-hidden="true">Rug cleaning <svg viewBox="0 0 24 24"><path d="M13.2 5.2 20 12l-6.8 6.8-1.4-1.4 4.4-4.4H4v-2h12.2l-4.4-4.4z"/></svg></span>
               </div>
             </article>
           </li>
-          <li>
+          <li data-in>
             <article class="tile">
               <!-- PHOTO NEEDED: no mattress photo supplied yet. Swap this panel for a real mattress "after" photo when the client sends one. -->
               <div class="tile__media">
@@ -206,6 +258,7 @@
               <div class="tile__body">
                 <h3><a class="tile__link" href="services.html#mattresses">Mattresses &amp; bedheads</a></h3>
                 <p>Mattresses and upholstered bedheads, cleaned in your bedroom.</p>
+                <span class="tile__go" aria-hidden="true">Mattress cleaning <svg viewBox="0 0 24 24"><path d="M13.2 5.2 20 12l-6.8 6.8-1.4-1.4 4.4-4.4H4v-2h12.2l-4.4-4.4z"/></svg></span>
               </div>
             </article>
           </li>
@@ -214,19 +267,19 @@
     </section>
 
     <!-- 4. Results teaser (static pairs, the only slider is in the hero) -->
-    <section class="section section--pile" aria-labelledby="results-title">
-      <div class="wrap" data-reveal>
-        <div class="section__head">
+    <section class="section section--mist" aria-labelledby="results-title">
+      <div class="wrap">
+        <div class="section__head" data-in>
           <span class="eyebrow">Results</span>
           <h2 id="results-title">The photos do the talking</h2>
           <p>Every photo on this site is from a real job.</p>
         </div>
         <ul class="cards cards--3">
-          <li>
+          <li data-in>
             <figure class="card">
               <div class="card__media card__media--pair">
                 <div class="card__img">
-                  <span class="tag">Before</span>
+                  <span class="tag glass">Before</span>
                   <picture>
                     <source type="image/webp" srcset="images/featured/couch-beige-suede-chaise-before.webp">
                     <img src="images/featured/couch-beige-suede-chaise-before.jpg" width="240" height="448" loading="lazy"
@@ -234,7 +287,7 @@
                   </picture>
                 </div>
                 <div class="card__img">
-                  <span class="tag tag--after">After</span>
+                  <span class="tag glass">After</span>
                   <picture>
                     <source type="image/webp" srcset="images/featured/couch-beige-suede-chaise-after.webp">
                     <img src="images/featured/couch-beige-suede-chaise-after.jpg" width="240" height="448" loading="lazy"
@@ -245,11 +298,11 @@
               <figcaption class="card__caption"><strong>Beige suede chaise lounge</strong><span>Blotchy marks on the seat, before and after.</span></figcaption>
             </figure>
           </li>
-          <li>
+          <li data-in>
             <figure class="card">
               <div class="card__media">
                 <div class="card__img">
-                  <span class="tag tag--halfway">Halfway</span>
+                  <span class="tag glass">Halfway</span>
                   <picture>
                     <source type="image/webp" srcset="images/featured/carpet-grey-wand-halfway.webp">
                     <img src="images/featured/carpet-grey-wand-halfway.jpg" width="900" height="1200" loading="lazy"
@@ -260,11 +313,11 @@
               <figcaption class="card__caption"><strong>Grey carpet, mid-clean</strong><span>Cleaned on the left, not yet on the right.</span></figcaption>
             </figure>
           </li>
-          <li>
+          <li data-in>
             <figure class="card">
               <div class="card__media">
                 <div class="card__img">
-                  <span class="tag tag--halfway">Halfway</span>
+                  <span class="tag glass">Halfway</span>
                   <picture>
                     <source type="image/webp" srcset="images/featured/couch-beige-fabric-cushion-halfway.webp">
                     <img src="images/featured/couch-beige-fabric-cushion-halfway.jpg" width="486" height="812" loading="lazy"
@@ -276,63 +329,79 @@
             </figure>
           </li>
         </ul>
-        <p class="more-link"><a href="results.html">See all results</a></p>
+        <a class="btn btn--ghost more-link" href="results.html" data-in>See all results
+          <span class="btn__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M13.2 5.2 20 12l-6.8 6.8-1.4-1.4 4.4-4.4H4v-2h12.2l-4.4-4.4z"/></svg></span>
+        </a>
       </div>
     </section>
 
-    <!-- 5. How it works (a real sequence, so numbered) -->
+    <!-- 5. How it works (a real sequence, so numbered; the rail fills as you scroll) -->
     <section class="section" aria-labelledby="how-title">
-      <div class="wrap" data-reveal>
-        <div class="section__head">
+      <div class="wrap how">
+        <div class="how__intro" data-in>
           <span class="eyebrow">How it works</span>
           <h2 id="how-title">One call and it's sorted.</h2>
+          <p>No forms and no waiting on an email. Call or text and we'll take it from there.</p>
+          <a class="btn btn--call" href="tel:+61405084108">Call <span class="phone">0405 084 108</span></a>
         </div>
-        <ol class="steps">
-          <li>Call or text <a class="phone" href="tel:+61405084108">0405 084 108</a> and tell us what needs cleaning.</li>
-          <li>We give you a quote and book a time.</li>
-          <li>We come to your place and clean it on the spot.</li>
-          <li>You check it before we leave.</li>
-        </ol>
+        <div class="steps-wrap">
+          <span class="steps__rail" aria-hidden="true"></span>
+          <span class="steps__fill" aria-hidden="true"></span>
+          <ol class="steps">
+            <li data-in><h3>Call or text</h3><p>Call or text <a class="phone" href="tel:+61405084108">0405 084 108</a> and tell us what needs cleaning.</p></li>
+            <li data-in><h3>Get a quote</h3><p>We give you a quote and book a time.</p></li>
+            <li data-in><h3>We come to you</h3><p>We come to your place and clean it on the spot.</p></li>
+            <li data-in><h3>Check it</h3><p>You check it before we leave.</p></li>
+          </ol>
+        </div>
       </div>
     </section>
 
     <!-- 6. What customers say -->
     <!-- Real review excerpts from Google, checked 8 Dec 2026. Client to confirm they are happy for these to be shown. -->
-    <section class="section section--pile" aria-labelledby="reviews-title">
-      <div class="wrap" data-reveal>
-        <div class="section__head">
+    <section class="section reviews on-dark" aria-labelledby="reviews-title">
+      <div class="wrap">
+        <div class="section__head" data-in>
           <span class="eyebrow">What customers say</span>
           <h2 id="reviews-title">In their words</h2>
         </div>
         <ul class="quotes">
-          <li>
-            <figure class="quote">
+          <li data-in>
+            <figure class="quote glass glass--dark">
+              <span class="quote__mark" aria-hidden="true">&ldquo;</span>
               <blockquote><p>Very kind and fast worker, such a good price</p></blockquote>
               <figcaption>Google review</figcaption>
             </figure>
           </li>
-          <li>
-            <figure class="quote">
+          <li data-in>
+            <figure class="quote glass glass--dark">
+              <span class="quote__mark" aria-hidden="true">&ldquo;</span>
               <blockquote><p>Very polite young man will be recommending his services to my friends and family</p></blockquote>
               <figcaption>Google review</figcaption>
             </figure>
           </li>
-          <li>
-            <figure class="quote">
+          <li data-in>
+            <figure class="quote glass glass--dark">
+              <span class="quote__mark" aria-hidden="true">&ldquo;</span>
               <blockquote><p>Bed smells great also you can see the difference in one of the pics.</p></blockquote>
               <figcaption>Google review</figcaption>
             </figure>
           </li>
         </ul>
-        <p class="more-link"><a href="https://www.google.com/maps/place/Sl+Cleaning+Services/@-27.7128506,153.1152575,17z/data=!4m6!3m5!1s0x6b9141c40a064b31:0xbb084e8c7c2f5e49">Read all 133 reviews on Google</a></p>
+        <a class="btn btn--glass glass glass--dark more-link" href="https://www.google.com/maps/place/Sl+Cleaning+Services/@-27.7128506,153.1152575,17z/data=!4m6!3m5!1s0x6b9141c40a064b31:0xbb084e8c7c2f5e49" data-in>Read all 133 reviews on Google
+          <span class="btn__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M13.2 5.2 20 12l-6.8 6.8-1.4-1.4 4.4-4.4H4v-2h12.2l-4.4-4.4z"/></svg></span>
+        </a>
       </div>
     </section>
 
     <!-- 7. Service area. No map: mobile service, and the owner keeps the street address private. -->
     <section class="section" aria-labelledby="area-title">
-      <div class="wrap area" data-reveal>
-        <h2 id="area-title">We come to you</h2>
-        <div>
+      <div class="wrap area">
+        <div data-in>
+          <p class="area__base glass"><span aria-hidden="true"></span>Based in Logan Reserve</p>
+          <h2 id="area-title">We come to you</h2>
+        </div>
+        <div data-in>
           <!-- Service area is the owner's own wording. A suburb list can be added once the client confirms it. -->
           <p>Based in Logan Reserve. Servicing Logan, Brisbane and surrounding areas.</p>
           <p>Not sure if you're in range? Call or text <a class="phone" href="tel:+61405084108">0405 084 108</a>.</p>
@@ -342,28 +411,33 @@
 
     <!-- 8. Call block -->
     <section class="call-block" aria-labelledby="call-title">
-      <div class="wrap" data-reveal>
-        <div class="call-panel">
+      <div class="wrap" data-in>
+        <div class="call-panel on-dark">
           <h2 id="call-title">Get a quote</h2>
           <p>Tell us what needs cleaning and we'll give you a price.</p>
           <a class="phone call-panel__number" href="tel:+61405084108">0405 084 108</a>
           <div class="call-panel__actions">
-            <a class="btn btn--ink" href="tel:+61405084108">Call</a>
-            <a class="btn btn--ink" href="sms:+61405084108">Text</a>
+            <a class="btn btn--call btn--magnetic" href="tel:+61405084108">Call</a>
+            <a class="btn btn--call" href="sms:+61405084108">Text</a>
+            <button class="btn btn--glass glass glass--dark copy-btn" type="button" data-copy="0405 084 108" hidden>
+              <span class="copy-btn__idle"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 3h11v13h-2V5H8zM5 7h11v14H5zm2 2v10h7V9z"/></svg>Copy number</span>
+              <span class="copy-btn__done"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9.5 16.2-4-4L4 13.7l5.5 5.5L20 8.7l-1.5-1.5z"/></svg>Copied</span>
+            </button>
           </div>
+          <span class="visually-hidden" aria-live="polite" data-copy-status></span>
         </div>
       </div>
     </section>
 
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer on-dark">
     <div class="wrap">
       <div class="site-footer__grid">
         <div>
           <!-- FALLBACK WORDMARK: no real logo exists yet. Replace if the client supplies one. -->
           <a class="wordmark" href="index.html" aria-label="SL Cleaning Services, home">
-            <span class="wordmark__tab">SL</span><span class="wordmark__text">Cleaning Services</span>
+            <span class="wordmark__tab" aria-hidden="true">SL</span><span class="wordmark__text">Cleaning Services</span>
           </a>
           <p>Mobile carpet, couch, rug and mattress cleaning, based in Logan Reserve.</p>
         </div>
@@ -382,7 +456,7 @@
     </div>
   </footer>
 
-  <aside class="call-bar" aria-label="Call or text us">
+  <aside class="call-bar glass" aria-label="Call or text us">
     <a class="btn btn--call" href="tel:+61405084108">Call</a>
     <a class="btn btn--call" href="sms:+61405084108">Text</a>
   </aside>
