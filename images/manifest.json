@@ -13,7 +13,7 @@
       "pair_id": "pair-01-blue-lounge",
       "service": "couches",
       "used_on": "Hero slider (before); results.html",
-      "notes": "Supplied as a 243px Google thumbnail. Enlarged to 972x696 with light noise reduction (non-local means, h=2), two-step Lanczos and a gentle unsharp mask. Identical processing on the before and after images. No AI upscaling, no retouching. Replace with the full-size original when available.",
+      "notes": "Supplied as a 243px Google thumbnail. Enlarged to 972x696 with EDSR x4 super-resolution (a non-generative upscaling model, OpenCV dnn_superres) plus a light unsharp mask. Identical processing on the before and after images; the water mark and cleaned seats are unchanged. No generative AI, no retouching. Replace with the full-size original when available.",
       "source": "Google Business Profile — SL Cleaning Services"
     },
     {
@@ -27,7 +27,7 @@
       "pair_id": "pair-01-blue-lounge",
       "service": "couches",
       "used_on": "Hero slider (after); results.html",
-      "notes": "Supplied as a 243px Google thumbnail. Enlarged to 972x696 with light noise reduction (non-local means, h=2), two-step Lanczos and a gentle unsharp mask. Identical processing on the before and after images. No AI upscaling, no retouching. Replace with the full-size original when available.",
+      "notes": "Supplied as a 243px Google thumbnail. Enlarged to 972x696 with EDSR x4 super-resolution (a non-generative upscaling model, OpenCV dnn_superres) plus a light unsharp mask. Identical processing on the before and after images; the water mark and cleaned seats are unchanged. No generative AI, no retouching. Replace with the full-size original when available.",
       "source": "Google Business Profile — SL Cleaning Services"
     },
     {
