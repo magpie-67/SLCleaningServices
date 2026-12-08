@@ -1010,6 +1010,35 @@ a:hover { text-decoration-thickness: 2.5px; }
   font-size: .95rem;
   font-weight: 700;
 }
+/* Contact page */
+.contact { display: grid; gap: 1.5rem; align-items: start; }
+@media (min-width: 960px) { .contact { grid-template-columns: 1.15fr 1fr; gap: 2rem; } }
+.contact .call-panel__number { font-size: clamp(2.25rem, 6vw, 4rem); }
+.contact-list { display: grid; gap: .75rem; margin: 0; padding: 0; list-style: none; }
+.contact-item {
+  display: grid;
+  gap: .2rem;
+  padding: 1.1rem 1.35rem;
+  border-radius: var(--r-lg);
+}
+.contact-item__label {
+  color: var(--sea);
+  font-size: .8125rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.contact-item__value {
+  display: inline;
+  color: var(--ink);
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.contact-item__value svg { display: inline-block; width: 18px; height: 18px; margin-left: .35rem; vertical-align: -3px; fill: currentColor; transition: transform .25s cubic-bezier(.22,1,.36,1); }
+.contact-item__value:hover { color: var(--sea); }
+.contact-item__value:hover svg { transform: translateX(3px); }
+
 .area-map { margin-top: clamp(2.5rem, 6vw, 4rem); margin-bottom: 0; }
 .area-map__frame {
   position: relative;

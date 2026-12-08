@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact Us | SL Cleaning Services, Logan</title>
+  <meta name="description" content="Contact SL Cleaning Services: call or text 0405 084 108 for a carpet, couch, rug or mattress cleaning quote across Logan, Brisbane and surrounding areas.">
+  <meta name="theme-color" content="#062B3C">
+
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+
+  <!-- Social cards. Make og:image and og:url absolute once the domain is agreed (4.12, item 14). -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SL Cleaning Services">
+  <meta property="og:title" content="Contact SL Cleaning Services">
+  <meta property="og:description" content="Call or text 0405 084 108 for a quote. We come to you across Logan and Brisbane.">
+  <meta property="og:image" content="images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Grey carpet halfway through steam cleaning, cleaned wand stripes beside darker uncleaned carpet.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Contact Us | SL Cleaning Services, Logan">
+  <meta name="twitter:description" content="Call or text 0405 084 108 for a quote. We come to you across Logan and Brisbane.">
+  <meta name="twitter:image" content="images/og-image.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,500..900&amp;family=Atkinson+Hyperlegible:wght@400;700&amp;display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script src="main.js"></script>
+  <script src="vendor/gsap.min.js" defer></script>
+  <script src="vendor/ScrollTrigger.min.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="nav-shell glass">
+      <!-- FALLBACK WORDMARK: no real logo exists yet. Replace if the client supplies one. -->
+      <!-- Note: the Google profile shows two different logos (a gold swallow "SL" avatar with another phone number, and a blue house/spray-wand logo inside a flyer). Neither exists as a clean file, so this mark stands in until the client confirms one. -->
+      <a class="wordmark" href="index.html" aria-label="SL Cleaning Services, home">
+        <span class="wordmark__tab" aria-hidden="true">SL</span><span class="wordmark__text">Cleaning Services</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <span class="nav-pill" aria-hidden="true"></span>
+        <ul class="site-nav__list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="results.html">Results</a></li>
+          <li><a href="contact.html" aria-current="page">Contact</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn--call header-call" href="tel:+61405084108">Call <span class="phone">0405 084 108</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-sheet" aria-label="Open menu">
+        <span class="nav-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+      <div class="menu-sheet glass" id="menu-sheet" hidden>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="results.html">Results</a></li>
+          <li><a href="contact.html" aria-current="page">Contact</a></li>
+        </ul>
+        <div class="menu-sheet__actions">
+          <a class="btn btn--call" href="tel:+61405084108">Call</a>
+          <a class="btn btn--call" href="sms:+61405084108">Text</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-head on-dark" aria-labelledby="page-title">
+      <div class="wrap">
+        <span class="eyebrow" data-in="hero">Contact</span>
+        <h1 id="page-title" data-in="hero">Contact us</h1>
+        <p data-in="hero">Call or text for a quote. We come to you across Logan, Brisbane and surrounding areas.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Ways to contact us">
+      <div class="wrap contact">
+        <div class="call-panel on-dark" data-in>
+          <h2 id="call-title">Call or text</h2>
+          <p>The quickest way to a price. Tell us what needs cleaning.</p>
+          <a class="phone call-panel__number" href="tel:+61405084108">0405 084 108</a>
+          <div class="call-panel__actions">
+            <a class="btn btn--call btn--magnetic" href="tel:+61405084108">Call</a>
+            <a class="btn btn--call" href="sms:+61405084108">Text</a>
+            <button class="btn btn--glass glass glass--dark copy-btn" type="button" data-copy="0405 084 108" hidden>
+              <span class="copy-btn__idle"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 3h11v13h-2V5H8zM5 7h11v14H5zm2 2v10h7V9z"/></svg>Copy number</span>
+              <span class="copy-btn__done"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9.5 16.2-4-4L4 13.7l5.5 5.5L20 8.7l-1.5-1.5z"/></svg>Copied</span>
+            </button>
+          </div>
+          <span class="visually-hidden" aria-live="polite" data-copy-status></span>
+        </div>
+
+        <!-- Only confirmed details are listed. To add more, uncomment the matching item below and fill it in:
+             nothing goes live until the client confirms it (no guessed emails or social handles). -->
+        <ul class="contact-list">
+          <li class="contact-item glass" data-in>
+            <span class="contact-item__label">Phone</span>
+            <a class="contact-item__value phone" href="tel:+61405084108">0405 084 108</a>
+          </li>
+          <li class="contact-item glass" data-in>
+            <span class="contact-item__label">Text</span>
+            <a class="contact-item__value phone" href="sms:+61405084108">0405 084 108</a>
+          </li>
+          <!-- EMAIL (needs client confirmation)
+          <li class="contact-item glass" data-in>
+            <span class="contact-item__label">Email</span>
+            <a class="contact-item__value" href="mailto:EMAIL@EXAMPLE.COM">EMAIL@EXAMPLE.COM</a>
+          </li> -->
+          <!-- SECOND PHONE (+61 466 986 000 seen on Google; confirm it is his before uncommenting)
+          <li class="contact-item glass" data-in>
+            <span class="contact-item__label">Second phone</span>
+            <a class="contact-item__value phone" href="tel:+61466986000">0466 986 000</a>
+          </li> -->
+          <!-- FACEBOOK (needs the real page link)
+          <li class="contact-item glass" data-in>
+            <span class="contact-item__label">Facebook</span>
+            <a class="contact-item__value" href="https://www.facebook.com/PAGE">SL Cleaning Services</a>
+          </li> -->
+          <!-- INSTAGRAM (needs the real handle)
+          <li class="contact-item glass" data-in>
+            <span class="contact-item__label">Instagram</span>
+            <a class="contact-item__value" href="https://www.instagram.com/HANDLE">@HANDLE</a>
+          </li> -->
+          <!-- TIKTOK (handle starts "@slcleaningse..." on Google; needs the full handle)
+          <li class="contact-item glass" data-in>
+            <span class="contact-item__label">TikTok</span>
+            <a class="contact-item__value" href="https://www.tiktok.com/@HANDLE">@HANDLE</a>
+          </li> -->
+          <li class="contact-item glass" data-in>
+            <span class="contact-item__label">Service area</span>
+            <a class="contact-item__value" href="index.html#area">Logan, Brisbane and surrounding areas <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.2 5.2 20 12l-6.8 6.8-1.4-1.4 4.4-4.4H4v-2h12.2l-4.4-4.4z"/></svg></a>
+          </li>
+          <!-- Rating checked 8 Dec 2026. Update before launch. -->
+          <li class="contact-item glass" data-in>
+            <span class="contact-item__label">Google reviews</span>
+            <a class="contact-item__value" href="https://www.google.com/maps/place/Sl+Cleaning+Services/@-27.7128506,153.1152575,17z/data=!4m6!3m5!1s0x6b9141c40a064b31:0xbb084e8c7c2f5e49">4.9 from 133 reviews <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.2 5.2 20 12l-6.8 6.8-1.4-1.4 4.4-4.4H4v-2h12.2l-4.4-4.4z"/></svg></a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer on-dark">
+    <div class="wrap">
+      <div class="site-footer__grid">
+        <div>
+          <!-- FALLBACK WORDMARK: no real logo exists yet. Replace if the client supplies one. -->
+          <a class="wordmark" href="index.html" aria-label="SL Cleaning Services, home">
+            <span class="wordmark__tab" aria-hidden="true">SL</span><span class="wordmark__text">Cleaning Services</span>
+          </a>
+          <p>Mobile carpet, couch, rug and mattress cleaning, based in Logan Reserve.</p>
+        </div>
+        <div>
+          <a class="phone site-footer__phone" href="tel:+61405084108">0405 084 108</a>
+          <p><a href="sms:+61405084108">Send us a text</a></p>
+        </div>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="results.html">Results</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="https://www.google.com/maps/place/Sl+Cleaning+Services/@-27.7128506,153.1152575,17z/data=!4m6!3m5!1s0x6b9141c40a064b31:0xbb084e8c7c2f5e49">Our Google reviews</a></li>
+        </ul>
+      </div>
+      <p class="site-footer__legal">&copy; 2026 SL Cleaning Services</p>
+    </div>
+  </footer>
+
+  <aside class="call-bar glass" aria-label="Call or text us">
+    <a class="btn btn--call" href="tel:+61405084108">Call</a>
+    <a class="btn btn--call" href="sms:+61405084108">Text</a>
+  </aside>
+</body>
+</html>
