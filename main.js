@@ -450,25 +450,6 @@
   }
 
   /* ---------- GSAP choreography (only when motion is allowed) ---------- */
-  // Wraps each word of an element's text in <span class="w">, keeping inline tags such as <em>.
-  function splitWords(el) {
-    var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-    var nodes = [];
-    while (walker.nextNode()) nodes.push(walker.currentNode);
-    nodes.forEach(function (node) {
-      var frag = document.createDocumentFragment();
-      node.textContent.split(/(\s+)/).forEach(function (part) {
-        if (!part) return;
-        if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
-        var span = document.createElement('span');
-        span.className = 'w';
-        span.textContent = part;
-        frag.appendChild(span);
-      });
-      node.parentNode.replaceChild(frag, node);
-    });
-  }
-
   function initMotion() {
     var gsap = window.gsap;
     if (!gsap || reduceMotion.matches) {
@@ -562,17 +543,16 @@
       });
     }
 
-    // Statement: every word is a span; they light up in reading order as the block scrolls past.
-    var fillEl = $('[data-fill]');
-    if (fillEl) {
-      splitWords(fillEl);
-      fillEl.classList.add('is-split');
-      var words = $$('.w', fillEl);
-      ST.create({ trigger: fillEl, start: 'top 82%', end: 'bottom 50%', scrub: true,
-        onUpdate: function (self) {
-          var n = Math.round(self.progress * words.length);
-          words.forEach(function (w, i) { w.classList.toggle('is-lit', i < n); });
-        } });
+    // Kinetic rows: drift in opposite directions as the section passes, with a little extra speed when scrolling fast.
+    $$('[data-kin]').forEach(function (row) {
+      var dir = Number(row.getAttribute('data-kin'));
+      gsap.fromTo(row, { xPercent: dir < 0 ? 0 : -18 }, { xPercent: dir < 0 ? -18 : 0, ease: 'none',
+        scrollTrigger: { trigger: '.kin', start: 'top bottom', end: 'bottom top', scrub: .8 } });
+    });
+    var kinMarks = $$('.kin__mark');
+    if (kinMarks.length) {
+      gsap.to(kinMarks, { rotate: 360, ease: 'none',
+        scrollTrigger: { trigger: '.kin', start: 'top bottom', end: 'bottom top', scrub: 1 } });
     }
 
     // How it works: the rail fills as you read, each step lights up.

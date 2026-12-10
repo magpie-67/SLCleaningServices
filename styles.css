@@ -55,8 +55,8 @@
 
   --bar-h: 0px;
 
-  /* The wand-stripe motif: straight bands like freshly extracted carpet. */
-  --wand-stripes: repeating-linear-gradient(-60deg, transparent 0 22px, currentColor 22px 44px);
+  /* Soft gold light on dark panels (replaces the old diagonal stripes). */
+  --gold-glow: radial-gradient(70% 60% at 88% 8%, rgba(232, 184, 60, .13), transparent 70%), radial-gradient(55% 55% at 6% 100%, rgba(232, 184, 60, .07), transparent 70%);
 }
 
 /* ---------- Base ---------- */
@@ -299,31 +299,62 @@ a:hover { text-decoration-thickness: 2.5px; }
 }
 @media (forced-colors: active) { .gold-shine { -webkit-text-fill-color: currentColor; background: none; } }
 
-/* ---------- Statement: words fill grey to white on scroll ---------- */
-.statement {
+/* ---------- Kinetic service rows ---------- */
+.kin {
   position: relative;
-  padding-block: clamp(5rem, 12vw, 9rem);
-  background: radial-gradient(120% 80% at 85% 0%, rgba(232, 184, 60, .12), transparent 60%), var(--sea-deep);
+  padding-block: clamp(4.5rem, 10vw, 7.5rem);
+  background: var(--gold-glow), var(--sea-deep);
   color: var(--white);
   overflow: hidden;
 }
-.statement__text {
-  max-width: 22ch;
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 4.6vw, 4rem);
-  font-weight: 700;
-  line-height: 1.08;
-  letter-spacing: -.03em;
+.kin__rows { display: grid; gap: clamp(.25rem, 1vw, .75rem); transform: rotate(-3deg); margin-inline: -4vw; }
+.kin__row {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2.4vw, 2rem);
+  width: max-content;
+  will-change: transform;
 }
-@media (min-width: 900px) { .statement__text { max-width: 26ch; } }
-.statement__text em { font-style: normal; color: var(--sea-light); }
-.statement__text .w { color: inherit; }
-.motion .statement__text .w,
-.js .statement__text.is-split .w { color: #5E5A52; }
-.statement__text.is-split em .w.is-lit { color: var(--sea-light); }
-.statement__text.is-split .w.is-lit { color: var(--white); }
-.statement__text .w { transition: color .35s var(--ease-out); }
+.kin__row[data-kin="1"] { margin-left: -40vw; }
+.kin__word {
+  font-family: var(--font-display);
+  font-size: clamp(3.25rem, 9vw, 8.5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.kin__word--outline {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--hivis);
+}
+@media (forced-colors: active) { .kin__word--outline { color: CanvasText; -webkit-text-stroke: 0; } }
+.kin__mark {
+  flex: none;
+  width: clamp(36px, 4.4vw, 64px);
+  height: auto;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px rgba(232, 184, 60, .5);
+}
+.kin__tag {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+  margin-bottom: 0;
+}
+.kin__tag span {
+  padding: .5rem 1rem;
+  border: 1px solid rgba(232, 184, 60, .4);
+  border-radius: 999px;
+  color: var(--sea-light);
+  font-family: var(--font-display);
+  font-size: .9rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
 
 /* ---------- Floating glass nav with sliding pill ---------- */
 .site-header {
@@ -519,7 +550,7 @@ a:hover { text-decoration-thickness: 2.5px; }
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: var(--wand-stripes);
+  background: var(--gold-glow);
   color: rgba(255, 255, 255, .025);
   -webkit-mask-image: linear-gradient(180deg, transparent, #000 30%, #000 70%, transparent);
   mask-image: linear-gradient(180deg, transparent, #000 30%, #000 70%, transparent);
@@ -787,7 +818,7 @@ a:hover { text-decoration-thickness: 2.5px; }
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: var(--wand-stripes);
+  background: var(--gold-glow);
   color: rgba(255, 255, 255, .04);
   content: "";
 }
@@ -970,7 +1001,7 @@ a:hover { text-decoration-thickness: 2.5px; }
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: var(--wand-stripes);
+  background: var(--gold-glow);
   color: rgba(255, 255, 255, .02);
   content: "";
 }
@@ -1097,7 +1128,7 @@ a:hover { text-decoration-thickness: 2.5px; }
 .wwd-card__panel::before {
   position: absolute;
   inset: 0;
-  background: var(--wand-stripes);
+  background: var(--gold-glow);
   color: rgba(255, 255, 255, .04);
   content: "";
 }
@@ -1203,7 +1234,7 @@ a:hover { text-decoration-thickness: 2.5px; }
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: var(--wand-stripes);
+  background: var(--gold-glow);
   color: rgba(255, 255, 255, .035);
   content: "";
 }
@@ -1290,7 +1321,7 @@ a:hover { text-decoration-thickness: 2.5px; }
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: var(--wand-stripes);
+  background: var(--gold-glow);
   color: rgba(255, 255, 255, .03);
   content: "";
 }
