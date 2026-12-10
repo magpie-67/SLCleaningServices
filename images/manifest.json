@@ -209,5 +209,12 @@
       "source": "Free background video \"Blue Silk\" from motionsites.ai/backgrounds",
       "notes": "Re-encoded to 1280px, 10s loop, no audio; hue shifted toward the sea palette (ffmpeg hue=-30, sat 1.25). Plays only when motion is allowed."
     }
-  ]
+  ],
+  "logo": {
+    "source": "images/source/google-profile-avatar-ALV-UjUosbCe.jpg (client's Google Business profile picture, same logo the client sent as a screenshot)",
+    "files": {
+      "images/logo/sl-mark-*.png/webp": "Circular crop of the swallow + SL monogram; header and favicons.",
+      "images/logo/sl-logo-480.png/webp, sl-logo-full.png": "Full logo with white background removed; footer. The +61 466 986 000 line under the band was painted out so the site shows one number (0405 084 108). Restore from source if the client wants it."
+    }
+  }
 }

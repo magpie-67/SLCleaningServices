@@ -261,7 +261,7 @@ a:hover { text-decoration-thickness: 2.5px; }
 .btn:hover .btn__arrow { transform: rotate(-45deg); }
 .glass--dark .btn__arrow { background: var(--white); color: var(--ink); }
 
-/* ---------- SL mark (fallback wordmark, see HTML comment) ---------- */
+/* ---------- SL logo: client's gold swallow mark + name ---------- */
 .wordmark {
   display: inline-flex;
   align-items: center;
@@ -272,20 +272,16 @@ a:hover { text-decoration-thickness: 2.5px; }
   color: var(--ink);
   text-decoration: none;
 }
-.wordmark__tab {
-  display: inline-grid;
-  place-items: center;
+.wordmark__mark {
+  display: block;
   width: 40px;
   height: 40px;
-  background: var(--sea-deep);
   border-radius: 50%;
-  color: var(--hivis);
-  font-family: var(--font-display);
-  font-size: .95rem;
-  font-weight: 900;
-  font-stretch: 112%;
-  letter-spacing: .01em;
+  box-shadow: 0 0 0 2px rgba(255,255,255,.7), 0 4px 12px rgba(6,43,60,.18);
+  transition: transform .4s var(--ease-spring);
 }
+.wordmark:hover .wordmark__mark { transform: rotate(-8deg) scale(1.05); }
+@media (prefers-reduced-motion: reduce) { .wordmark:hover .wordmark__mark { transform: none; } }
 .wordmark__text {
   font-family: var(--font-display);
   font-size: 1rem;
@@ -1215,7 +1211,8 @@ a:hover { text-decoration-thickness: 2.5px; }
   background: #041F2C;
   color: var(--white);
 }
-.site-footer .wordmark { color: var(--white); }
+.footer-logo { display: inline-block; border-radius: var(--r-lg); }
+.footer-logo img { display: block; width: 168px; height: auto; filter: drop-shadow(0 10px 24px rgba(0,0,0,.35)); }
 .site-footer__grid { display: grid; gap: 2rem 3rem; }
 @media (min-width: 768px) { .site-footer__grid { grid-template-columns: 1.5fr 1fr 1fr; } }
 .site-footer p { margin: 1rem 0 0; color: var(--on-dark-soft); }
