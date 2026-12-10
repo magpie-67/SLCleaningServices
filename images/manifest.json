@@ -13,7 +13,7 @@
       "pair_id": "pair-01-blue-lounge",
       "service": "couches",
       "used_on": "Hero slider (before); results.html",
-      "notes": "Supplied as a 243px Google thumbnail. Enlarged to 972x696 with EDSR x4 super-resolution (a non-generative upscaling model, OpenCV dnn_superres) plus a light unsharp mask. Identical processing on the before and after images; the water mark and cleaned seats are unchanged. No generative AI, no retouching. Replace with the full-size original when available.",
+      "notes": "Supplied as a 243px Google thumbnail. Enlarged to 972x696 with EDSR x4 super-resolution (a non-generative upscaling model, OpenCV dnn_superres) plus a light unsharp mask. Identical processing on the before and after images; the water mark and cleaned seats are unchanged. No generative AI, no retouching. Replace with the full-size original when available. Re-processed 10 Dec 2026: EDSR x4 from the original thumbnail, then unsharp mask (radius 1.3, 45%); same settings on every before/after pair; colours and content unchanged.",
       "source": "Google Business Profile — SL Cleaning Services"
     },
     {
@@ -27,91 +27,91 @@
       "pair_id": "pair-01-blue-lounge",
       "service": "couches",
       "used_on": "Hero slider (after); results.html",
-      "notes": "Supplied as a 243px Google thumbnail. Enlarged to 972x696 with EDSR x4 super-resolution (a non-generative upscaling model, OpenCV dnn_superres) plus a light unsharp mask. Identical processing on the before and after images; the water mark and cleaned seats are unchanged. No generative AI, no retouching. Replace with the full-size original when available.",
+      "notes": "Supplied as a 243px Google thumbnail. Enlarged to 972x696 with EDSR x4 super-resolution (a non-generative upscaling model, OpenCV dnn_superres) plus a light unsharp mask. Identical processing on the before and after images; the water mark and cleaned seats are unchanged. No generative AI, no retouching. Replace with the full-size original when available. Re-processed 10 Dec 2026: EDSR x4 from the original thumbnail, then unsharp mask (radius 1.3, 45%); same settings on every before/after pair; colours and content unchanged.",
       "source": "Google Business Profile — SL Cleaning Services"
     },
     {
       "file": "images/featured/couch-blue-corner-lounge-after.jpg",
       "webp": "images/featured/couch-blue-corner-lounge-after.webp",
-      "width": 486,
-      "height": 348,
+      "width": 972,
+      "height": 696,
       "original_file": "images/source/uploads-2026-12-08/6.png",
       "shows": "Light blue fabric corner lounge after cleaning, back cushions stood up to dry, rug moved aside, light timber floor.",
       "type": "after",
       "pair_id": "pair-01-blue-lounge",
       "service": "couches",
       "used_on": "index.html tile; services.html #couches; results.html",
-      "notes": "Supplied as a 243px-wide Google thumbnail; enlarged 4x with EDSR super-resolution (OpenCV dnn_superres) plus a light unsharp mask; nothing added or removed. Replace with the full-size original when available.",
+      "notes": "Supplied as a 243px-wide Google thumbnail; enlarged 4x with EDSR super-resolution (OpenCV dnn_superres) plus a light unsharp mask; nothing added or removed. Replace with the full-size original when available. Re-processed 10 Dec 2026: EDSR x4 from the original thumbnail, then unsharp mask (radius 1.3, 45%); same settings on every before/after pair; colours and content unchanged.",
       "source": "Google Business Profile — SL Cleaning Services"
     },
     {
       "file": "images/results/couch-blue-corner-lounge-shutters-before.jpg",
       "webp": "images/results/couch-blue-corner-lounge-shutters-before.webp",
-      "width": 486,
-      "height": 348,
+      "width": 972,
+      "height": 696,
       "original_file": "images/source/uploads-2026-12-08/10.png",
       "shows": "Same light blue corner lounge before cleaning, wide shot beside white plantation shutters, water mark on the middle seat.",
       "type": "before",
       "pair_id": "pair-01-blue-lounge",
       "service": "couches",
       "used_on": "services.html #couches; results.html",
-      "notes": "Supplied as a 243px-wide Google thumbnail; enlarged 4x with EDSR super-resolution (OpenCV dnn_superres) plus a light unsharp mask; nothing added or removed. Replace with the full-size original when available.",
+      "notes": "Supplied as a 243px-wide Google thumbnail; enlarged 4x with EDSR super-resolution (OpenCV dnn_superres) plus a light unsharp mask; nothing added or removed. Replace with the full-size original when available. Re-processed 10 Dec 2026: EDSR x4 from the original thumbnail, then unsharp mask (radius 1.3, 45%); same settings on every before/after pair; colours and content unchanged.",
       "source": "Google Business Profile — SL Cleaning Services"
     },
     {
       "file": "images/featured/couch-beige-suede-chaise-before.jpg",
       "webp": "images/featured/couch-beige-suede-chaise-before.webp",
-      "width": 240,
-      "height": 448,
+      "width": 960,
+      "height": 1792,
       "original_file": "images/source/uploads-2026-12-08/11.png",
       "shows": "Beige suede chaise lounge before cleaning, pale blotchy marks across the seat.",
       "type": "before",
       "pair_id": "pair-02-beige-chaise",
       "service": "couches",
       "used_on": "index.html teaser; results.html",
-      "notes": "Supplied as a 243px-wide Google thumbnail; enlarged 4x with EDSR super-resolution (OpenCV dnn_superres) plus a light unsharp mask; nothing added or removed. Replace with the full-size original when available. Left half of the business's own before/after collage; their TikTok watermark (@slcleaningse...) cropped off.",
+      "notes": "Supplied as a 243px-wide Google thumbnail; enlarged 4x with EDSR super-resolution (OpenCV dnn_superres) plus a light unsharp mask; nothing added or removed. Replace with the full-size original when available. Left half of the business's own before/after collage; their TikTok watermark (@slcleaningse...) cropped off. Re-processed 10 Dec 2026: EDSR x4 from the original thumbnail, then unsharp mask (radius 1.3, 45%); same settings on every before/after pair; colours and content unchanged. Small crop (about 120px wide), so also resampled 2x with Lanczos and lightly sharpened so phones do not stretch it.",
       "source": "Google Business Profile — SL Cleaning Services"
     },
     {
       "file": "images/featured/couch-beige-suede-chaise-after.jpg",
       "webp": "images/featured/couch-beige-suede-chaise-after.webp",
-      "width": 240,
-      "height": 448,
+      "width": 960,
+      "height": 1792,
       "original_file": "images/source/uploads-2026-12-08/11.png",
       "shows": "Beige suede chaise lounge after cleaning, seat evenly coloured.",
       "type": "after",
       "pair_id": "pair-02-beige-chaise",
       "service": "couches",
       "used_on": "index.html teaser; results.html",
-      "notes": "Supplied as a 243px-wide Google thumbnail; enlarged 4x with EDSR super-resolution (OpenCV dnn_superres) plus a light unsharp mask; nothing added or removed. Replace with the full-size original when available. Right half of the same collage.",
+      "notes": "Supplied as a 243px-wide Google thumbnail; enlarged 4x with EDSR super-resolution (OpenCV dnn_superres) plus a light unsharp mask; nothing added or removed. Replace with the full-size original when available. Right half of the same collage. Re-processed 10 Dec 2026: EDSR x4 from the original thumbnail, then unsharp mask (radius 1.3, 45%); same settings on every before/after pair; colours and content unchanged. Small crop (about 120px wide), so also resampled 2x with Lanczos and lightly sharpened so phones do not stretch it.",
       "source": "Google Business Profile — SL Cleaning Services"
     },
     {
       "file": "images/featured/couch-beige-fabric-cushion-halfway.jpg",
       "webp": "images/featured/couch-beige-fabric-cushion-halfway.webp",
-      "width": 486,
-      "height": 812,
+      "width": 972,
+      "height": 1624,
       "original_file": "images/source/uploads-2026-12-08/2.png",
       "shows": "Beige fabric couch cushion mid-clean: clean strip along the front, marks behind; worker's hand and upholstery tool (no face).",
       "type": "single (halfway)",
       "pair_id": null,
       "service": "couches",
       "used_on": "index.html teaser; results.html",
-      "notes": "Supplied as a 243px-wide Google thumbnail; enlarged 4x with EDSR super-resolution (OpenCV dnn_superres) plus a light unsharp mask; nothing added or removed. Replace with the full-size original when available.",
+      "notes": "Supplied as a 243px-wide Google thumbnail; enlarged 4x with EDSR super-resolution (OpenCV dnn_superres) plus a light unsharp mask; nothing added or removed. Replace with the full-size original when available. Re-processed 10 Dec 2026: EDSR x4 from the original thumbnail, then unsharp mask (radius 1.3, 45%); same settings on every before/after pair; colours and content unchanged.",
       "source": "Google Business Profile — SL Cleaning Services"
     },
     {
       "file": "images/results/couch-cream-fabric-cushion-halfway.jpg",
       "webp": "images/results/couch-cream-fabric-cushion-halfway.webp",
-      "width": 486,
-      "height": 812,
+      "width": 972,
+      "height": 1624,
       "original_file": "images/source/uploads-2026-12-08/8.jpg",
       "shows": "Cream fabric couch cushion with one freshly cleaned, visibly lighter square; upholstery tool on the cushion.",
       "type": "single (halfway)",
       "pair_id": null,
       "service": "couches",
       "used_on": "results.html",
-      "notes": "Supplied as a 243px-wide Google thumbnail; enlarged 4x with EDSR super-resolution (OpenCV dnn_superres) plus a light unsharp mask; nothing added or removed. Replace with the full-size original when available. 9.jpg was an identical duplicate and was not used.",
+      "notes": "Supplied as a 243px-wide Google thumbnail; enlarged 4x with EDSR super-resolution (OpenCV dnn_superres) plus a light unsharp mask; nothing added or removed. Replace with the full-size original when available. 9.jpg was an identical duplicate and was not used. Re-processed 10 Dec 2026: EDSR x4 from the original thumbnail, then unsharp mask (radius 1.3, 45%); same settings on every before/after pair; colours and content unchanged.",
       "source": "Google Business Profile — SL Cleaning Services"
     },
     {
@@ -131,29 +131,29 @@
     {
       "file": "images/results/carpet-grey-wand-stripes-halfway.jpg",
       "webp": "images/results/carpet-grey-wand-stripes-halfway.webp",
-      "width": 486,
-      "height": 348,
+      "width": 972,
+      "height": 696,
       "original_file": "images/source/uploads-2026-12-08/3.png",
       "shows": "Grey carpet with a clear line between the freshly cleaned section and the darker section still to do; wand at the far wall.",
       "type": "single (halfway)",
       "pair_id": null,
       "service": "carpet",
       "used_on": "results.html",
-      "notes": "Supplied as a 243px-wide Google thumbnail; enlarged 4x with EDSR super-resolution (OpenCV dnn_superres) plus a light unsharp mask; nothing added or removed. Replace with the full-size original when available.",
+      "notes": "Supplied as a 243px-wide Google thumbnail; enlarged 4x with EDSR super-resolution (OpenCV dnn_superres) plus a light unsharp mask; nothing added or removed. Replace with the full-size original when available. Re-processed 10 Dec 2026: EDSR x4 from the original thumbnail, then unsharp mask (radius 1.3, 45%); same settings on every before/after pair; colours and content unchanged.",
       "source": "Google Business Profile — SL Cleaning Services"
     },
     {
       "file": "images/featured/carpet-beige-living-room-wand-stripes-after.jpg",
       "webp": "images/featured/carpet-beige-living-room-wand-stripes-after.webp",
-      "width": 486,
-      "height": 608,
+      "width": 972,
+      "height": 1216,
       "original_file": "images/source/uploads-2026-12-08/1.png",
       "shows": "Beige living room carpet after steam cleaning, straight even wand stripes wall to wall.",
       "type": "after",
       "pair_id": null,
       "service": "carpet",
       "used_on": "index.html tile; services.html #carpet; results.html",
-      "notes": "Supplied as a 243px-wide Google thumbnail; enlarged 4x with EDSR super-resolution (OpenCV dnn_superres) plus a light unsharp mask; nothing added or removed. Replace with the full-size original when available.",
+      "notes": "Supplied as a 243px-wide Google thumbnail; enlarged 4x with EDSR super-resolution (OpenCV dnn_superres) plus a light unsharp mask; nothing added or removed. Replace with the full-size original when available. Re-processed 10 Dec 2026: EDSR x4 from the original thumbnail, then unsharp mask (radius 1.3, 45%); same settings on every before/after pair; colours and content unchanged.",
       "source": "Google Business Profile — SL Cleaning Services"
     },
     {
@@ -174,7 +174,9 @@
       "file": "images/featured/pressure-pavers-surface-cleaner-halfway.jpg",
       "original_file": "images/source/uploads-2026-12-08/7.png",
       "shows": "Front path pavers mid pressure clean with a surface cleaner; cleaned pavers light, the rest dark.",
-      "notes": "243px thumbnail enlarged 4x with EDSR plus a light unsharp mask. Used on the High pressure card (home) and section (services)."
+      "notes": "243px thumbnail enlarged 4x with EDSR plus a light unsharp mask. Used on the High pressure card (home) and section (services). Re-processed 10 Dec 2026: EDSR x4 from the original thumbnail, then unsharp mask (radius 1.3, 45%); same settings on every before/after pair; colours and content unchanged.",
+      "width": 972,
+      "height": 1216
     },
     {
       "file": "images/results/carpet-beige-wand-hose-halfway.jpg",
@@ -186,7 +188,7 @@
       "type": "halfway",
       "service": "carpet",
       "used_on": "results.html; index.html strip",
-      "notes": "Supplied as a 243px Google thumbnail (uploaded by the user on 2026-12-10). Enlarged 4x with EDSR super-resolution (non-generative, OpenCV dnn_superres) plus a light unsharp mask. No generative AI, no retouching. Replace with the full-size original when available.",
+      "notes": "Supplied as a 243px Google thumbnail (uploaded by the user on 2026-12-10). Enlarged 4x with EDSR super-resolution (non-generative, OpenCV dnn_superres) plus a light unsharp mask. No generative AI, no retouching. Replace with the full-size original when available. Re-processed 10 Dec 2026: EDSR x4 from the original thumbnail, then unsharp mask (radius 1.3, 45%); same settings on every before/after pair; colours and content unchanged.",
       "source": "Google Business Profile / Instagram photo supplied by the user, 2026-12-10"
     },
     {
@@ -199,7 +201,7 @@
       "type": "halfway",
       "service": "pressure",
       "used_on": "results.html; index.html strip",
-      "notes": "Supplied as a 243px Google thumbnail (uploaded by the user on 2026-12-10). Enlarged 4x with EDSR super-resolution (non-generative, OpenCV dnn_superres) plus a light unsharp mask. No generative AI, no retouching. Replace with the full-size original when available.",
+      "notes": "Supplied as a 243px Google thumbnail (uploaded by the user on 2026-12-10). Enlarged 4x with EDSR super-resolution (non-generative, OpenCV dnn_superres) plus a light unsharp mask. No generative AI, no retouching. Replace with the full-size original when available. Re-processed 10 Dec 2026: EDSR x4 from the original thumbnail, then unsharp mask (radius 1.3, 45%); same settings on every before/after pair; colours and content unchanged.",
       "source": "Google Business Profile / Instagram photo supplied by the user, 2026-12-10"
     },
     {
@@ -212,7 +214,7 @@
       "type": "after",
       "service": "mattresses",
       "used_on": "services.html; results.html; index.html strip",
-      "notes": "Supplied as a 243px Google thumbnail (uploaded by the user on 2026-12-10). Enlarged 4x with EDSR super-resolution (non-generative, OpenCV dnn_superres) plus a light unsharp mask. No generative AI, no retouching. Replace with the full-size original when available.",
+      "notes": "Supplied as a 243px Google thumbnail (uploaded by the user on 2026-12-10). Enlarged 4x with EDSR super-resolution (non-generative, OpenCV dnn_superres) plus a light unsharp mask. No generative AI, no retouching. Replace with the full-size original when available. Re-processed 10 Dec 2026: EDSR x4 from the original thumbnail, then unsharp mask (radius 1.3, 45%); same settings on every before/after pair; colours and content unchanged.",
       "source": "Google Business Profile / Instagram photo supplied by the user, 2026-12-10"
     },
     {
@@ -225,7 +227,7 @@
       "type": "after",
       "service": "mattresses",
       "used_on": "services.html; results.html",
-      "notes": "Supplied as a 243px Google thumbnail (uploaded by the user on 2026-12-10). Enlarged 4x with EDSR super-resolution (non-generative, OpenCV dnn_superres) plus a light unsharp mask. No generative AI, no retouching. Replace with the full-size original when available.",
+      "notes": "Supplied as a 243px Google thumbnail (uploaded by the user on 2026-12-10). Enlarged 4x with EDSR super-resolution (non-generative, OpenCV dnn_superres) plus a light unsharp mask. No generative AI, no retouching. Replace with the full-size original when available. Re-processed 10 Dec 2026: EDSR x4 from the original thumbnail, then unsharp mask (radius 1.3, 45%); same settings on every before/after pair; colours and content unchanged.",
       "source": "Google Business Profile / Instagram photo supplied by the user, 2026-12-10"
     },
     {
@@ -238,7 +240,7 @@
       "type": "after",
       "service": "rugs",
       "used_on": "services.html; results.html",
-      "notes": "Supplied as a 243px Google thumbnail (uploaded by the user on 2026-12-10). Enlarged 4x with EDSR super-resolution (non-generative, OpenCV dnn_superres) plus a light unsharp mask. No generative AI, no retouching. Replace with the full-size original when available.",
+      "notes": "Supplied as a 243px Google thumbnail (uploaded by the user on 2026-12-10). Enlarged 4x with EDSR super-resolution (non-generative, OpenCV dnn_superres) plus a light unsharp mask. No generative AI, no retouching. Replace with the full-size original when available. Re-processed 10 Dec 2026: EDSR x4 from the original thumbnail, then unsharp mask (radius 1.3, 45%); same settings on every before/after pair; colours and content unchanged.",
       "source": "Google Business Profile / Instagram photo supplied by the user, 2026-12-10"
     },
     {
@@ -251,33 +253,33 @@
       "type": "after",
       "service": "rugs",
       "used_on": "services.html; results.html; index.html strip",
-      "notes": "Supplied as a 243px Google thumbnail (uploaded by the user on 2026-12-10). Enlarged 4x with EDSR super-resolution (non-generative, OpenCV dnn_superres) plus a light unsharp mask. No generative AI, no retouching. Replace with the full-size original when available.",
+      "notes": "Supplied as a 243px Google thumbnail (uploaded by the user on 2026-12-10). Enlarged 4x with EDSR super-resolution (non-generative, OpenCV dnn_superres) plus a light unsharp mask. No generative AI, no retouching. Replace with the full-size original when available. Re-processed 10 Dec 2026: EDSR x4 from the original thumbnail, then unsharp mask (radius 1.3, 45%); same settings on every before/after pair; colours and content unchanged.",
       "source": "Google Business Profile / Instagram photo supplied by the user, 2026-12-10"
     },
     {
       "file": "images/results/couch-blue-sectional-before.jpg",
       "webp": "images/results/couch-blue-sectional-before.webp",
-      "width": 456,
-      "height": 448,
+      "width": 912,
+      "height": 896,
       "original_file": "images/source/uploads-2026-12-10/38.png",
       "shows": "Blue fabric sectional before cleaning. Cropped from the left panel of a before/after collage, avoiding the watermark (box 3,12,117,124).",
       "type": "before",
       "service": "couches",
       "used_on": "results.html",
-      "notes": "Supplied as a 243px Google thumbnail (uploaded by the user on 2026-12-10). Enlarged 4x with EDSR super-resolution (non-generative, OpenCV dnn_superres) plus a light unsharp mask. No generative AI, no retouching. Replace with the full-size original when available.",
+      "notes": "Supplied as a 243px Google thumbnail (uploaded by the user on 2026-12-10). Enlarged 4x with EDSR super-resolution (non-generative, OpenCV dnn_superres) plus a light unsharp mask. No generative AI, no retouching. Replace with the full-size original when available. Re-processed 10 Dec 2026: EDSR x4 from the original thumbnail, then unsharp mask (radius 1.3, 45%); same settings on every before/after pair; colours and content unchanged. Small crop (about 120px wide), so also resampled 2x with Lanczos and lightly sharpened so phones do not stretch it.",
       "source": "Google Business Profile / Instagram photo supplied by the user, 2026-12-10"
     },
     {
       "file": "images/results/couch-blue-sectional-after.jpg",
       "webp": "images/results/couch-blue-sectional-after.webp",
-      "width": 456,
-      "height": 448,
+      "width": 912,
+      "height": 896,
       "original_file": "images/source/uploads-2026-12-10/38.png",
       "shows": "Same blue fabric sectional after cleaning. Cropped from the right panel of the collage (box 126,12,240,124).",
       "type": "after",
       "service": "couches",
       "used_on": "results.html; index.html strip",
-      "notes": "Supplied as a 243px Google thumbnail (uploaded by the user on 2026-12-10). Enlarged 4x with EDSR super-resolution (non-generative, OpenCV dnn_superres) plus a light unsharp mask. No generative AI, no retouching. Replace with the full-size original when available.",
+      "notes": "Supplied as a 243px Google thumbnail (uploaded by the user on 2026-12-10). Enlarged 4x with EDSR super-resolution (non-generative, OpenCV dnn_superres) plus a light unsharp mask. No generative AI, no retouching. Replace with the full-size original when available. Re-processed 10 Dec 2026: EDSR x4 from the original thumbnail, then unsharp mask (radius 1.3, 45%); same settings on every before/after pair; colours and content unchanged. Small crop (about 120px wide), so also resampled 2x with Lanczos and lightly sharpened so phones do not stretch it.",
       "source": "Google Business Profile / Instagram photo supplied by the user, 2026-12-10"
     }
   ],
