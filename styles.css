@@ -738,53 +738,6 @@ a:hover { text-decoration-thickness: 2.5px; }
 .marquee-toggle.is-paused .marquee-toggle__play { display: inline; }
 .marquee-toggle.is-paused .marquee-toggle__pause { display: none; }
 
-/* ---------- What we clean ---------- */
-.tiles {
-  display: grid;
-  gap: 1.25rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-@media (min-width: 620px) { .tiles { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 1080px) { .tiles { grid-template-columns: repeat(4, 1fr); } }
-
-.tile {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  padding: .5rem;
-  background: var(--white);
-  border-radius: var(--r-lg);
-  box-shadow: var(--shadow-soft);
-  transition: transform .5s var(--ease-spring), box-shadow .5s var(--ease-out);
-}
-.tile:hover, .tile:focus-within { transform: translateY(-6px); box-shadow: var(--shadow-lift); }
-.tile__media {
-  position: relative;
-  aspect-ratio: 4 / 4.2;
-  overflow: hidden;
-  background: var(--mist);
-  border-radius: calc(var(--r-lg) - 6px);
-}
-.tile__media img { width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--ease-expo); }
-.tile:hover .tile__media img, .tile:focus-within .tile__media img { transform: scale(1.06); }
-.tile__body { display: flex; flex-direction: column; flex: 1; padding: 1.15rem .85rem .85rem; }
-.tile__body h3 { margin-bottom: .4em; }
-.tile__body p { flex: 1; color: var(--ink-soft); }
-.tile__link { color: var(--ink); text-decoration: none; }
-.tile__link::after { position: absolute; inset: 0; border-radius: var(--r-lg); content: ""; }
-.tile__go {
-  display: inline-flex;
-  align-items: center;
-  gap: .4rem;
-  margin-top: .9rem;
-  color: var(--sea);
-  font-weight: 700;
-}
-.tile__go svg { width: 16px; height: 16px; fill: currentColor; transition: transform .4s var(--ease-spring); }
-.tile:hover .tile__go svg { transform: translateX(4px); }
 
 .no-photo {
   position: relative;
@@ -1039,6 +992,101 @@ a:hover { text-decoration-thickness: 2.5px; }
   font-size: .95rem;
   font-weight: 700;
 }
+/* What we do: horizontal service cards */
+.wwd__grid { display: grid; gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
+@media (min-width: 960px) { .wwd__grid { grid-template-columns: 1fr 1fr; gap: 1.5rem; } }
+.wwd__item { display: flex; }
+.wwd-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 42% minmax(0, 1fr);
+  width: 100%;
+  min-height: 15.5rem;
+  overflow: hidden;
+  background: var(--white);
+  border: 1.5px solid var(--line);
+  border-radius: var(--r-xl);
+  box-shadow: var(--shadow-soft);
+  transition: transform .5s var(--ease-out), box-shadow .5s var(--ease-out), border-color .3s var(--ease-out);
+}
+.wwd-card__media { position: relative; overflow: hidden; background: var(--sea-mid); }
+.wwd-card__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .9s var(--ease-out);
+}
+.wwd-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: .8rem;
+  min-width: 0;
+  padding: 1.75rem 1.6rem 5.25rem 1.75rem;
+}
+.wwd-card__title {
+  margin: 0;
+  color: var(--sea-deep);
+  font-size: clamp(1.55rem, 2.1vw, 2.05rem);
+  overflow-wrap: anywhere;
+  font-weight: 900;
+  line-height: .95;
+  letter-spacing: -.01em;
+  text-transform: uppercase;
+}
+.wwd-card__link { color: inherit; text-decoration: none; }
+.wwd-card__link::after { position: absolute; inset: 0; z-index: 2; border-radius: inherit; content: ""; }
+.wwd-card__link:focus-visible { outline: none; }
+.wwd-card:has(.wwd-card__link:focus-visible) { outline: 3px solid var(--sea); outline-offset: 4px; }
+.wwd-card p { margin: 0; color: var(--ink-soft); font-size: 1.02rem; line-height: 1.55; }
+.wwd-card__go {
+  position: absolute;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 2px solid var(--sea-deep);
+  border-radius: 50%;
+  color: var(--sea-deep);
+  transition: background-color .3s var(--ease-out), border-color .3s var(--ease-out), color .3s var(--ease-out), transform .45s var(--ease-spring);
+}
+.wwd-card__go svg { width: 20px; height: 20px; fill: currentColor; transition: transform .45s var(--ease-spring); }
+.wwd-card__panel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.25rem;
+  background: linear-gradient(160deg, var(--sea-mid), var(--sea-deep));
+  color: var(--white);
+}
+.wwd-card__panel::before {
+  position: absolute;
+  inset: 0;
+  background: var(--wand-stripes);
+  color: rgba(255, 255, 255, .04);
+  content: "";
+}
+.wwd-card__icon { position: relative; width: 64px; height: 64px; fill: none; stroke: var(--sea-light); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.wwd-card__panel span { position: relative; color: var(--on-dark-soft); font-size: .95rem; font-weight: 700; line-height: 1.35; }
+@media (hover: hover) {
+  .wwd-card:hover { transform: translateY(-4px); border-color: rgba(14, 106, 138, .35); box-shadow: var(--shadow-lift); }
+  .wwd-card:hover .wwd-card__media img { transform: scale(1.06); }
+  .wwd-card:hover .wwd-card__go { background: var(--sea); border-color: var(--sea); color: var(--white); transform: scale(1.06); }
+  .wwd-card:hover .wwd-card__go svg { transform: translateX(3px); }
+}
+.wwd-card:active .wwd-card__go { transform: scale(.94); }
+@media (max-width: 560px) {
+  .wwd-card { grid-template-columns: 1fr; }
+  .wwd-card__media { aspect-ratio: 16 / 10; }
+  .wwd-card__go { right: 1.25rem; bottom: 1.25rem; }
+  .wwd-card__body { padding: 1.5rem 1.5rem 1.6rem; }
+  .wwd-card p { padding-right: 3.75rem; }
+}
+
 /* Contact page */
 .contact { display: grid; gap: 1.5rem; align-items: start; }
 @media (min-width: 960px) { .contact { grid-template-columns: 1.15fr 1fr; gap: 2rem; } }
@@ -1378,7 +1426,7 @@ body.is-locked { overflow: hidden; }
 /* ---------- Motion setup ----------
    main.js adds .motion only when GSAP loaded and reduced motion is off.
    Until then everything is visible; a timeout removes .motion if GSAP fails. */
-.motion [data-in] { opacity: 0; }
+.motion [data-in], .motion [data-wwd] { opacity: 0; }
 
 /* Page-to-page crossfade (Chromium, same-origin). The floating nav stays put. */
 @view-transition { navigation: auto; }
@@ -1395,7 +1443,7 @@ body.is-locked { overflow: hidden; }
     animation: none !important;
     scroll-behavior: auto !important;
   }
-  .tile:hover, .tile:focus-within, .card:hover, .card:focus-within { transform: none; }
-  .tile:hover .tile__media img, .tile:focus-within .tile__media img, .card:hover .card__img img { transform: none; }
+  .wwd-card:hover, .wwd-card:hover .wwd-card__go, .card:hover, .card:focus-within { transform: none; }
+  .wwd-card:hover .wwd-card__media img, .wwd-card:hover .wwd-card__go svg, .card:hover .card__img img { transform: none; }
   .marquee { overflow-x: auto; }
 }

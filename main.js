@@ -511,6 +511,33 @@
       }
     });
 
+    // What we do: cards rise in turn; inside each, the photo wipes open, the title lifts, the arrow spins in.
+    var wwd = $$('[data-wwd]');
+    if (wwd.length) {
+      wwd.forEach(function (item) {
+        gsap.set(item, { opacity: 0, y: 40 });
+        gsap.set($('.wwd-card__media', item), { clipPath: 'inset(0% 100% 0% 0% round 0px)' });
+        gsap.set($('.wwd-card__title', item), { yPercent: 40, opacity: 0 });
+        gsap.set($('.wwd-card p', item), { opacity: 0, y: 12 });
+        gsap.set($('.wwd-card__go', item), { scale: 0, rotate: -120 });
+      });
+      ST.batch(wwd, {
+        start: 'top 86%',
+        once: true,
+        onEnter: function (batch) {
+          batch.forEach(function (item, i) {
+            var d = i * .14;
+            gsap.timeline({ delay: d, defaults: { ease: 'expo.out' } })
+              .to(item, { opacity: 1, y: 0, duration: .9, clearProps: 'transform' }, 0)
+              .to($('.wwd-card__media', item), { clipPath: 'inset(0% 0% 0% 0% round 0px)', duration: 1.1, ease: 'expo.inOut', clearProps: 'clipPath' }, .05)
+              .to($('.wwd-card__title', item), { yPercent: 0, opacity: 1, duration: .9, clearProps: 'transform' }, .3)
+              .to($('.wwd-card p', item), { opacity: 1, y: 0, duration: .8, clearProps: 'transform' }, .42)
+              .to($('.wwd-card__go', item), { scale: 1, rotate: 0, duration: .8, ease: 'back.out(1.8)', clearProps: 'transform' }, .5);
+          });
+        }
+      });
+    }
+
     // How it works: the rail fills as you read, each step lights up.
     var steps = $('.steps-wrap');
     if (steps) {

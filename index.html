@@ -201,76 +201,69 @@
       </div>
     </section>
 
-    <!-- 3. What we clean -->
-    <section class="section" aria-labelledby="clean-title">
+    <!-- 3. What we do: horizontal service cards. Only the four confirmed services; add more once the client confirms them. -->
+    <section class="section wwd" aria-labelledby="wwd-title">
       <div class="wrap">
         <div class="section__head" data-in>
-          <span class="eyebrow">What we clean</span>
-          <h2 id="clean-title">Four jobs, done at your place.</h2>
+          <span class="eyebrow">What we do</span>
+          <h2 id="wwd-title">Four jobs, done at your place.</h2>
         </div>
-        <ul class="tiles">
-          <li data-in>
-            <article class="tile">
-              <div class="tile__media">
+        <ul class="wwd__grid">
+          <li class="wwd__item" data-wwd>
+            <article class="wwd-card">
+              <div class="wwd-card__media">
                 <picture>
                   <source type="image/webp" srcset="images/featured/carpet-beige-living-room-wand-stripes-after.webp">
-                  <img src="images/featured/carpet-beige-living-room-wand-stripes-after.jpg" width="486" height="608" loading="lazy"
-                       alt="Beige carpet in a living room after steam cleaning, with straight light and dark wand stripes across the floor.">
+                  <img src="images/featured/carpet-beige-living-room-wand-stripes-after.jpg" width="486" height="608" loading="lazy" alt="Beige living room carpet after steam cleaning, with straight wand stripes across the floor.">
                 </picture>
                 <span class="tag glass">After</span>
               </div>
-              <div class="tile__body">
-                <h3><a class="tile__link" href="services.html#carpet">Carpet</a></h3>
-                <p>Bedrooms, living areas and wardrobes. Handy when you're moving out.</p>
-                <span class="tile__go" aria-hidden="true">Carpet cleaning <svg viewBox="0 0 24 24"><path d="M13.2 5.2 20 12l-6.8 6.8-1.4-1.4 4.4-4.4H4v-2h12.2l-4.4-4.4z"/></svg></span>
+              <div class="wwd-card__body">
+                <h3 class="wwd-card__title"><a class="wwd-card__link" href="services.html#carpet">Carpet</a></h3>
+                <p>Bedrooms, living areas and wardrobes, steam cleaned on the spot. Handy when you're moving out.</p>
+                <span class="wwd-card__go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M13.2 5.2 20 12l-6.8 6.8-1.4-1.4 4.4-4.4H4v-2h12.2l-4.4-4.4z"/></svg></span>
               </div>
             </article>
           </li>
-          <li data-in>
-            <article class="tile">
-              <div class="tile__media">
+          <li class="wwd__item" data-wwd>
+            <article class="wwd-card">
+              <div class="wwd-card__media">
                 <picture>
                   <source type="image/webp" srcset="images/featured/couch-blue-corner-lounge-after.webp">
-                  <img src="images/featured/couch-blue-corner-lounge-after.jpg" width="486" height="348" loading="lazy"
-                       alt="Light blue fabric corner lounge after cleaning, chaise and seats evenly coloured, back cushions standing up to dry.">
+                  <img src="images/featured/couch-blue-corner-lounge-after.jpg" width="486" height="348" loading="lazy" alt="Light blue fabric corner lounge after cleaning, seats evenly coloured.">
                 </picture>
                 <span class="tag glass">After</span>
               </div>
-              <div class="tile__body">
-                <h3><a class="tile__link" href="services.html#couches">Couches &amp; lounges</a></h3>
-                <p>Fabric lounges, corner lounges and chaises. One of our most-requested jobs.</p>
-                <span class="tile__go" aria-hidden="true">Couch cleaning <svg viewBox="0 0 24 24"><path d="M13.2 5.2 20 12l-6.8 6.8-1.4-1.4 4.4-4.4H4v-2h12.2l-4.4-4.4z"/></svg></span>
+              <div class="wwd-card__body">
+                <h3 class="wwd-card__title"><a class="wwd-card__link" href="services.html#couches">Couches &amp; lounges</a></h3>
+                <p>Fabric lounges, corner lounges and chaises, cleaned where they sit. One of our most-requested jobs.</p>
+                <span class="wwd-card__go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M13.2 5.2 20 12l-6.8 6.8-1.4-1.4 4.4-4.4H4v-2h12.2l-4.4-4.4z"/></svg></span>
               </div>
             </article>
           </li>
-          <li data-in>
-            <article class="tile">
-              <!-- PHOTO NEEDED: no rug photo supplied yet. Swap this panel for a real rug "after" photo when the client sends one. -->
-              <div class="tile__media">
-                <div class="no-photo">
-                  <p class="no-photo__big">The job our Google reviewers mention most.</p>
-                </div>
+          <li class="wwd__item" data-wwd>
+            <article class="wwd-card">
+              <div class="wwd-card__media">
+                <!-- PHOTO NEEDED: swap for a real rug photo when the client sends one. -->
+                <div class="wwd-card__panel"><svg class="wwd-card__icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="14" y="10" width="36" height="44" rx="3"/><rect x="20" y="16" width="24" height="32" rx="2"/><path d="M14 18H8M14 26H8M14 34H8M14 42H8M14 50H8M50 18h6M50 26h6M50 34h6M50 42h6M50 50h6"/></svg><span>The job our Google reviewers mention most</span></div>
               </div>
-              <div class="tile__body">
-                <h3><a class="tile__link" href="services.html#rugs">Rugs</a></h3>
-                <p>Rugs cleaned at your place. Tell us the size when you call.</p>
-                <span class="tile__go" aria-hidden="true">Rug cleaning <svg viewBox="0 0 24 24"><path d="M13.2 5.2 20 12l-6.8 6.8-1.4-1.4 4.4-4.4H4v-2h12.2l-4.4-4.4z"/></svg></span>
+              <div class="wwd-card__body">
+                <h3 class="wwd-card__title"><a class="wwd-card__link" href="services.html#rugs">Rugs</a></h3>
+                <p>Rugs cleaned at your place. Tell us the size and what's on it when you call.</p>
+                <span class="wwd-card__go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M13.2 5.2 20 12l-6.8 6.8-1.4-1.4 4.4-4.4H4v-2h12.2l-4.4-4.4z"/></svg></span>
               </div>
             </article>
           </li>
-          <li data-in>
-            <article class="tile">
-              <!-- PHOTO NEEDED: no mattress photo supplied yet. Swap this panel for a real mattress "after" photo when the client sends one. -->
-              <div class="tile__media">
-                <div class="no-photo">
-                  <p class="no-photo__big">&ldquo;Bed smells great&rdquo;</p>
-                  <p class="no-photo__small">Google review</p>
-                </div>
+          <li class="wwd__item" data-wwd>
+            <article class="wwd-card">
+              <div class="wwd-card__media">
+                <!-- PHOTO NEEDED: swap for a real mattress or bedhead photo when the client sends one. -->
+                <div class="wwd-card__panel"><svg class="wwd-card__icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M8 50V18M56 50V36M8 36h48M8 44h48"/><rect x="12" y="26" width="14" height="10" rx="3"/><path d="M30 36v-6a4 4 0 0 1 4-4h18a4 4 0 0 1 4 4v6"/></svg><span>&ldquo;Bed smells great&rdquo; &middot; Google review</span></div>
               </div>
-              <div class="tile__body">
-                <h3><a class="tile__link" href="services.html#mattresses">Mattresses &amp; bedheads</a></h3>
-                <p>Mattresses and upholstered bedheads, cleaned in your bedroom.</p>
-                <span class="tile__go" aria-hidden="true">Mattress cleaning <svg viewBox="0 0 24 24"><path d="M13.2 5.2 20 12l-6.8 6.8-1.4-1.4 4.4-4.4H4v-2h12.2l-4.4-4.4z"/></svg></span>
+              <div class="wwd-card__body">
+                <h3 class="wwd-card__title"><a class="wwd-card__link" href="services.html#mattresses">Mattresses &amp; bedheads</a></h3>
+                <p>Mattresses and upholstered bedheads, cleaned in your bedroom. Tell us the size when you call.</p>
+                <span class="wwd-card__go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M13.2 5.2 20 12l-6.8 6.8-1.4-1.4 4.4-4.4H4v-2h12.2l-4.4-4.4z"/></svg></span>
               </div>
             </article>
           </li>
