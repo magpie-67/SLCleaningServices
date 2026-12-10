@@ -215,6 +215,11 @@
     "files": {
       "images/logo/sl-mark-*.png/webp": "Circular crop of the swallow + SL monogram; header and favicons.",
       "images/logo/sl-logo-480.png/webp, sl-logo-full.png": "Full logo with white background removed; footer. The +61 466 986 000 line under the band was painted out so the site shows one number (0405 084 108). Restore from source if the client wants it."
+    },
+    "header": {
+      "source": "images/source/client-logo-horizontal-2026-12-10.png (screenshot supplied by the client, 798x356)",
+      "files": "images/logo/sl-logo-horizontal-96/192.png/webp and -full.png",
+      "processing": "EDSR x4 upscale, light unsharp mask, white background removed (edge flood fill), padded so it isn't cropped tight. Replace with the original logo file if the client has one."
     }
   }
 }

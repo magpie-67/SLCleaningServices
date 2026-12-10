@@ -27,7 +27,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,500..900&amp;family=Atkinson+Hyperlegible:wght@400;700&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&amp;family=Figtree:wght@400;500;600;700&amp;display=swap">
   <link rel="stylesheet" href="styles.css">
   <script src="main.js"></script>
   <script src="vendor/gsap.min.js" defer></script>
@@ -38,9 +38,9 @@
 
   <header class="site-header">
     <div class="nav-shell glass">
-      <!-- Client logo (gold swallow SL), from their Google Business profile picture. -->
+      <!-- Client's horizontal logo (supplied as a screenshot 10 Dec 2026; upscaled with EDSR, white background removed, padded). -->
       <a class="wordmark" href="index.html" aria-label="SL Cleaning Services, home">
-        <img class="wordmark__mark" src="images/logo/sl-mark-96.png" srcset="images/logo/sl-mark-96.png 1x, images/logo/sl-mark-256.png 2x" width="40" height="40" alt=""><span class="wordmark__text">Cleaning Services</span>
+        <picture><source type="image/webp" srcset="images/logo/sl-logo-horizontal-96.webp 1x, images/logo/sl-logo-horizontal-192.webp 2x"><img class="wordmark__logo" src="images/logo/sl-logo-horizontal-96.png" srcset="images/logo/sl-logo-horizontal-96.png 1x, images/logo/sl-logo-horizontal-192.png 2x" width="316" height="96" alt=""></picture>
       </a>
       <nav class="site-nav" aria-label="Main">
         <span class="nav-pill" aria-hidden="true"></span>
@@ -51,6 +51,9 @@
           <li><a href="contact.html">Contact</a></li>
         </ul>
       </nav>
+      <a class="insta-btn" href="https://www.instagram.com/slcleanings/" target="_blank" rel="noopener" aria-label="SL Cleaning Services on Instagram (opens in a new tab)">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle class="insta-btn__dot" cx="17.4" cy="6.6" r="1.1"/></svg>
+      </a>
       <a class="btn btn--call header-call" href="tel:+61405084108">Call <span class="phone">0405 084 108</span></a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-sheet" aria-label="Open menu">
         <span class="nav-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span>
@@ -74,7 +77,6 @@
 
     <section class="page-head on-dark" aria-labelledby="page-title">
       <div class="wrap">
-        <span class="eyebrow" data-in="hero">Services</span>
         <h1 id="page-title" data-in="hero">What we clean</h1>
         <p data-in="hero">Steam cleaning for carpets, couches, rugs and mattresses, plus bond cleaning and high pressure cleaning, across Logan and Brisbane.</p>
       </div>
@@ -118,7 +120,6 @@
           </figure>
         </div>
         <div class="service__text" data-in>
-          <span class="eyebrow">Carpet</span>
           <h2 id="carpet-title">Carpet steam cleaning</h2>
           <ul>
             <li>We steam clean carpet in bedrooms, living areas and wardrobes.</li>
@@ -155,7 +156,6 @@
           </figure>
         </div>
         <div class="service__text" data-in>
-          <span class="eyebrow">Couches &amp; lounges</span>
           <h2 id="couches-title">Couch &amp; lounge cleaning</h2>
           <ul>
             <li>Fabric lounges, including corner lounges and chaises.</li>
@@ -178,7 +178,6 @@
           </div>
         </div>
         <div class="service__text" data-in>
-          <span class="eyebrow">Rugs</span>
           <h2 id="rugs-title">Rug cleaning</h2>
           <ul>
             <li>Rugs cleaned at your place.</li>
@@ -200,7 +199,6 @@
           </figure>
         </div>
         <div class="service__text" data-in>
-          <span class="eyebrow">Mattresses &amp; bedheads</span>
           <h2 id="mattresses-title">Mattress &amp; bedhead cleaning</h2>
           <ul>
             <li>Mattresses and upholstered bedheads, cleaned in your bedroom.</li>
@@ -222,7 +220,6 @@
           </div>
         </div>
         <div class="service__text" data-in>
-          <span class="eyebrow">Bond cleaning</span>
           <h2 id="bond-title">Bond cleaning</h2>
           <ul>
             <li>End-of-lease cleaning for renters moving out.</li>
@@ -244,7 +241,6 @@
           </div>
         </div>
         <div class="service__text" data-in>
-          <span class="eyebrow">High pressure cleaning</span>
           <h2 id="pressure-title">High pressure cleaning</h2>
           <ul>
             <li>Driveways, paths and outdoor areas, cleaned with high pressure.</li>

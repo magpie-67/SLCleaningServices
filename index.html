@@ -27,7 +27,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,500..900&amp;family=Atkinson+Hyperlegible:wght@400;700&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&amp;family=Figtree:wght@400;500;600;700&amp;display=swap">
   <link rel="stylesheet" href="styles.css">
   <script src="main.js"></script>
   <script src="vendor/gsap.min.js" defer></script>
@@ -58,9 +58,9 @@
 
   <header class="site-header">
     <div class="nav-shell glass">
-      <!-- Client logo (gold swallow SL), from their Google Business profile picture. -->
+      <!-- Client's horizontal logo (supplied as a screenshot 10 Dec 2026; upscaled with EDSR, white background removed, padded). -->
       <a class="wordmark" href="index.html" aria-label="SL Cleaning Services, home">
-        <img class="wordmark__mark" src="images/logo/sl-mark-96.png" srcset="images/logo/sl-mark-96.png 1x, images/logo/sl-mark-256.png 2x" width="40" height="40" alt=""><span class="wordmark__text">Cleaning Services</span>
+        <picture><source type="image/webp" srcset="images/logo/sl-logo-horizontal-96.webp 1x, images/logo/sl-logo-horizontal-192.webp 2x"><img class="wordmark__logo" src="images/logo/sl-logo-horizontal-96.png" srcset="images/logo/sl-logo-horizontal-96.png 1x, images/logo/sl-logo-horizontal-192.png 2x" width="316" height="96" alt=""></picture>
       </a>
       <nav class="site-nav" aria-label="Main">
         <span class="nav-pill" aria-hidden="true"></span>
@@ -71,6 +71,9 @@
           <li><a href="contact.html">Contact</a></li>
         </ul>
       </nav>
+      <a class="insta-btn" href="https://www.instagram.com/slcleanings/" target="_blank" rel="noopener" aria-label="SL Cleaning Services on Instagram (opens in a new tab)">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle class="insta-btn__dot" cx="17.4" cy="6.6" r="1.1"/></svg>
+      </a>
       <a class="btn btn--call header-call" href="tel:+61405084108">Call <span class="phone">0405 084 108</span></a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-sheet" aria-label="Open menu">
         <span class="nav-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span>
@@ -104,10 +107,6 @@
       </div>
       <div class="wrap hero__grid">
         <div class="hero__copy">
-          <p class="hero__chip glass glass--dark" data-in="hero">
-            <span class="hero__chip-dot" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg></span>
-            Mobile service · Logan, Brisbane &amp; surrounding areas
-          </p>
           <h1 id="hero-title">
             <span class="line" data-in="hero">Carpet, couch, rug,</span>
             <span class="line" data-in="hero">bond &amp; pressure</span>
@@ -171,18 +170,12 @@
       </div>
     </section>
 
-    <!-- 2. Moving strip of real job photos (pauses on hover, has a pause button, static under reduced motion) -->
+    <!-- 2. Strip of real job photos: drifts slowly, and can be swiped or dragged by hand (no drift under reduced motion). -->
     <section class="strip" aria-labelledby="strip-title">
       <div class="wrap strip__head" data-in>
         <div>
-          <span class="eyebrow">Straight from the job</span>
-          <h2 id="strip-title">Real jobs, photographed on the day.</h2>
+          <h2 id="strip-title">Photos</h2>
         </div>
-        <button class="marquee-toggle glass" type="button" aria-pressed="false" hidden>
-          <svg class="marquee-toggle__pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
-          <svg class="marquee-toggle__play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"/></svg>
-          <span class="marquee-toggle__label">Pause</span>
-        </button>
       </div>
       <div class="marquee" data-speed="38">
         <div class="marquee__track">
@@ -208,14 +201,12 @@
         <div class="kin__row" data-kin="-1"><span class="kin__word">Carpets</span><img class="kin__mark" src="images/logo/sl-mark-96.png" width="56" height="56" alt=""><span class="kin__word kin__word--outline">Couches</span><img class="kin__mark" src="images/logo/sl-mark-96.png" width="56" height="56" alt=""><span class="kin__word">Rugs</span><img class="kin__mark" src="images/logo/sl-mark-96.png" width="56" height="56" alt=""><span class="kin__word kin__word--outline">Bond cleans</span><img class="kin__mark" src="images/logo/sl-mark-96.png" width="56" height="56" alt=""><span class="kin__word">High pressure</span><img class="kin__mark" src="images/logo/sl-mark-96.png" width="56" height="56" alt=""><span class="kin__word kin__word--outline">Carpets</span><img class="kin__mark" src="images/logo/sl-mark-96.png" width="56" height="56" alt=""><span class="kin__word">Couches</span><img class="kin__mark" src="images/logo/sl-mark-96.png" width="56" height="56" alt=""><span class="kin__word kin__word--outline">Rugs</span><img class="kin__mark" src="images/logo/sl-mark-96.png" width="56" height="56" alt=""><span class="kin__word">Bond cleans</span><img class="kin__mark" src="images/logo/sl-mark-96.png" width="56" height="56" alt=""><span class="kin__word kin__word--outline">High pressure</span><img class="kin__mark" src="images/logo/sl-mark-96.png" width="56" height="56" alt=""></div>
         <div class="kin__row" data-kin="1"><span class="kin__word">Rugs</span><img class="kin__mark" src="images/logo/sl-mark-96.png" width="56" height="56" alt=""><span class="kin__word kin__word--outline">Bond cleans</span><img class="kin__mark" src="images/logo/sl-mark-96.png" width="56" height="56" alt=""><span class="kin__word">High pressure</span><img class="kin__mark" src="images/logo/sl-mark-96.png" width="56" height="56" alt=""><span class="kin__word kin__word--outline">Carpets</span><img class="kin__mark" src="images/logo/sl-mark-96.png" width="56" height="56" alt=""><span class="kin__word">Couches</span><img class="kin__mark" src="images/logo/sl-mark-96.png" width="56" height="56" alt=""><span class="kin__word kin__word--outline">Rugs</span><img class="kin__mark" src="images/logo/sl-mark-96.png" width="56" height="56" alt=""><span class="kin__word">Bond cleans</span><img class="kin__mark" src="images/logo/sl-mark-96.png" width="56" height="56" alt=""><span class="kin__word kin__word--outline">High pressure</span><img class="kin__mark" src="images/logo/sl-mark-96.png" width="56" height="56" alt=""><span class="kin__word">Carpets</span><img class="kin__mark" src="images/logo/sl-mark-96.png" width="56" height="56" alt=""><span class="kin__word kin__word--outline">Couches</span><img class="kin__mark" src="images/logo/sl-mark-96.png" width="56" height="56" alt=""></div>
       </div>
-      <p class="kin__tag wrap"><span>Mobile</span><span>Logan &amp; Brisbane</span><span>One call does it</span></p>
     </section>
 
     <!-- 3. What we do: horizontal service cards for the services the client confirmed (Dec 2026). Mattresses stay on services.html. -->
     <section class="section wwd" aria-labelledby="wwd-title">
       <div class="wrap">
         <div class="section__head" data-in>
-          <span class="eyebrow">What we do</span>
           <h2 id="wwd-title">Inside and out, done at your place.</h2>
         </div>
         <ul class="wwd__grid">
@@ -230,7 +221,6 @@
               </div>
               <div class="wwd-card__body">
                 <h3 class="wwd-card__title"><a class="wwd-card__link" href="services.html#carpet">Carpet cleaning</a></h3>
-                <p>Bedrooms, living areas and wardrobes, steam cleaned on the spot. Handy when you're moving out.</p>
                 <span class="wwd-card__go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M13.2 5.2 20 12l-6.8 6.8-1.4-1.4 4.4-4.4H4v-2h12.2l-4.4-4.4z"/></svg></span>
               </div>
             </article>
@@ -246,7 +236,6 @@
               </div>
               <div class="wwd-card__body">
                 <h3 class="wwd-card__title"><a class="wwd-card__link" href="services.html#couches">Couch &amp; rug cleaning</a></h3>
-                <p>Fabric lounges, corner lounges, chaises and rugs, cleaned where they sit. One of our most-requested jobs.</p>
                 <span class="wwd-card__go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M13.2 5.2 20 12l-6.8 6.8-1.4-1.4 4.4-4.4H4v-2h12.2l-4.4-4.4z"/></svg></span>
               </div>
             </article>
@@ -259,7 +248,6 @@
               </div>
               <div class="wwd-card__body">
                 <h3 class="wwd-card__title"><a class="wwd-card__link" href="services.html#bond">Bond cleaning</a></h3>
-                <p>End-of-lease cleaning for renters moving out. We can do the carpets in the same visit.</p>
                 <span class="wwd-card__go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M13.2 5.2 20 12l-6.8 6.8-1.4-1.4 4.4-4.4H4v-2h12.2l-4.4-4.4z"/></svg></span>
               </div>
             </article>
@@ -272,7 +260,6 @@
               </div>
               <div class="wwd-card__body">
                 <h3 class="wwd-card__title"><a class="wwd-card__link" href="services.html#pressure">High pressure cleaning</a></h3>
-                <p>Driveways, paths and outdoor areas, cleaned with high pressure. Tell us what needs doing when you call.</p>
                 <span class="wwd-card__go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M13.2 5.2 20 12l-6.8 6.8-1.4-1.4 4.4-4.4H4v-2h12.2l-4.4-4.4z"/></svg></span>
               </div>
             </article>
@@ -285,7 +272,6 @@
     <section class="section section--mist" aria-labelledby="results-title">
       <div class="wrap">
         <div class="section__head" data-in>
-          <span class="eyebrow">Results</span>
           <h2 id="results-title">The photos do the talking</h2>
           <p>Every photo on this site is from a real job.</p>
         </div>
@@ -354,7 +340,6 @@
     <section class="section" aria-labelledby="how-title">
       <div class="wrap how">
         <div class="how__intro" data-in>
-          <span class="eyebrow">How it works</span>
           <h2 id="how-title">One call and it's sorted.</h2>
           <p>No forms and no waiting on an email. Call or text and we'll take it from there.</p>
           <a class="btn btn--call" href="tel:+61405084108">Call <span class="phone">0405 084 108</span></a>
@@ -377,7 +362,6 @@
     <section class="section reviews on-dark" aria-labelledby="reviews-title">
       <div class="wrap">
         <div class="section__head" data-in>
-          <span class="eyebrow">What customers say</span>
           <h2 id="reviews-title">In their words</h2>
         </div>
         <ul class="quotes">
@@ -414,7 +398,6 @@
     <section class="section" id="area" aria-labelledby="area-title">
       <div class="wrap area">
         <div data-in>
-          <p class="area__base glass"><span aria-hidden="true"></span>Based in Logan Reserve</p>
           <h2 id="area-title">We come to you</h2>
         </div>
         <div data-in>

@@ -169,35 +169,68 @@
     $$('.marquee').forEach(function (m) {
       var track = $('.marquee__track', m);
       var group = $('.marquee__group', track);
-      var toggle = $('.marquee-toggle');
       if (!group) return;
-      if (reduceMotion.matches) return; // stays a static, scrollable strip
 
-      function build() {
-        $$('.marquee__group[aria-hidden]', track).forEach(function (g) { g.remove(); });
-        var clone = group.cloneNode(true);
-        clone.setAttribute('aria-hidden', 'true');
-        $$('img', clone).forEach(function (img) { img.alt = ''; img.removeAttribute('loading'); });
-        track.appendChild(clone);
-        var speed = Number(m.getAttribute('data-speed')) || 40;
-        track.style.setProperty('--dur', (group.scrollWidth / speed).toFixed(1) + 's');
-        m.classList.add('is-running');
-      }
-      var imgs = $$('img', group);
-      imgs.forEach(function (i) { i.removeAttribute('loading'); });
-      Promise.all(imgs.map(function (i) {
-        return i.complete ? 0 : new Promise(function (r) { i.onload = i.onerror = r; });
-      })).then(build);
+      // Mouse drag to scroll (touch and trackpads scroll natively).
+      var drag = null;
+      m.addEventListener('pointerdown', function (e) {
+        if (e.pointerType !== 'mouse' || e.button !== 0) return;
+        drag = { x: e.clientX, left: m.scrollLeft, moved: false };
+        m.classList.add('is-dragging');
+      });
+      window.addEventListener('pointermove', function (e) {
+        if (!drag) return;
+        var dx = e.clientX - drag.x;
+        if (Math.abs(dx) > 4) drag.moved = true;
+        m.scrollLeft = drag.left - dx;
+        hold();
+      });
+      window.addEventListener('pointerup', function () {
+        if (!drag) return;
+        var moved = drag.moved;
+        drag = null;
+        m.classList.remove('is-dragging');
+        if (moved) m.addEventListener('click', function stop(ev) { ev.preventDefault(); ev.stopPropagation(); m.removeEventListener('click', stop, true); }, true);
+      });
+      $$('img', m).forEach(function (img) { img.draggable = false; });
 
-      if (toggle) {
-        toggle.hidden = false;
-        toggle.addEventListener('click', function () {
-          var paused = m.classList.toggle('is-paused');
-          toggle.setAttribute('aria-pressed', paused ? 'true' : 'false');
-          toggle.classList.toggle('is-paused', paused);
-          $('.marquee-toggle__label', toggle).textContent = paused ? 'Play' : 'Pause';
-        });
+      if (reduceMotion.matches) return; // no drift: a plain swipeable strip
+
+      // A copy of the photos after the first set, so the strip can loop both ways.
+      var clone = group.cloneNode(true);
+      clone.setAttribute('aria-hidden', 'true');
+      $$('img', clone).forEach(function (img) { img.alt = ''; img.removeAttribute('loading'); img.draggable = false; });
+      $$('img', group).forEach(function (i) { i.removeAttribute('loading'); });
+      track.appendChild(clone);
+
+      var speed = (Number(m.getAttribute('data-speed')) || 40) / 1000; // px per ms
+      var pausedUntil = 0, visible = true, last = 0, pos = 0;
+      function hold() { pausedUntil = performance.now() + 2200; }
+      ['touchstart', 'wheel', 'keydown'].forEach(function (t) { m.addEventListener(t, hold, { passive: true }); });
+      m.addEventListener('scroll', function () {
+        var w = group.offsetWidth;
+        if (m.scrollLeft >= w) m.scrollLeft -= w;
+        else if (m.scrollLeft <= 0 && performance.now() < pausedUntil) m.scrollLeft += w;
+      }, { passive: true });
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }).observe(m);
       }
+      m.addEventListener('mouseenter', function () { m.classList.add('is-hover'); });
+      m.addEventListener('mouseleave', function () { m.classList.remove('is-hover'); });
+      function tick(t) {
+        var dt = last ? Math.min(t - last, 50) : 0;
+        last = t;
+        if (visible && !document.hidden && t > pausedUntil && !drag && !m.classList.contains('is-hover')) {
+          pos += speed * dt;
+          if (pos >= group.offsetWidth) pos -= group.offsetWidth;
+          m.scrollLeft = pos;
+        } else {
+          pos = m.scrollLeft;
+        }
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+      m.classList.add('is-running');
     });
   }
 
@@ -450,6 +483,44 @@
   }
 
   /* ---------- GSAP choreography (only when motion is allowed) ---------- */
+  // Wraps each word in a mask span so it can rise into view. Screen readers still get the plain text.
+  function splitWords(el) {
+    var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    var nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function (node) {
+      var frag = document.createDocumentFragment();
+      node.textContent.split(/(\s+)/).forEach(function (part) {
+        if (!part) return;
+        if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+        var outer = document.createElement('span');
+        outer.className = 'w';
+        var inner = document.createElement('span');
+        inner.className = 'w__in';
+        inner.textContent = part;
+        outer.appendChild(inner);
+        frag.appendChild(outer);
+      });
+      node.parentNode.replaceChild(frag, node);
+    });
+  }
+
+  // Cards lean toward the mouse in 3D (mouse only, motion allowed).
+  function initTilt() {
+    if (reduceMotion.matches || !canHover.matches || !window.gsap) return;
+    $$('.wwd-card, .card').forEach(function (card) {
+      var rx = gsap.quickTo(card, 'rotationX', { duration: .6, ease: 'power3.out' });
+      var ry = gsap.quickTo(card, 'rotationY', { duration: .6, ease: 'power3.out' });
+      gsap.set(card, { transformPerspective: 900 });
+      card.addEventListener('pointermove', function (e) {
+        var r = card.getBoundingClientRect();
+        ry(((e.clientX - r.left) / r.width - .5) * 8);
+        rx(-((e.clientY - r.top) / r.height - .5) * 8);
+      });
+      card.addEventListener('pointerleave', function () { rx(0); ry(0); });
+    });
+  }
+
   function initMotion() {
     var gsap = window.gsap;
     if (!gsap || reduceMotion.matches) {
@@ -467,7 +538,8 @@
 
     // Nav drops in; the swallow badge spins in after it.
     tl.from('.nav-shell', { y: -24, opacity: 0, duration: .9 }, 0)
-      .from('.site-header .wordmark__mark', { rotate: -200, scale: .4, opacity: 0, duration: 1.2, ease: 'back.out(1.6)', clearProps: 'transform,opacity' }, .15);
+      .fromTo('.site-header .wordmark__logo', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 1.1, ease: 'expo.inOut', clearProps: 'clipPath' }, .2)
+      .from('.site-header .insta-btn', { scale: 0, rotate: -180, duration: .9, ease: 'back.out(2)', clearProps: 'transform' }, .6);
 
     // A light sweep across the gold words of the headline, once.
     var shine = $('.gold-shine');
@@ -523,7 +595,6 @@
         gsap.set(item, { opacity: 0, y: 40 });
         gsap.set($('.wwd-card__media', item), { clipPath: 'inset(0% 100% 0% 0% round 0px)' });
         gsap.set($('.wwd-card__title', item), { yPercent: 40, opacity: 0 });
-        gsap.set($('.wwd-card p', item), { opacity: 0, y: 12 });
         gsap.set($('.wwd-card__go', item), { scale: 0, rotate: -120 });
       });
       ST.batch(wwd, {
@@ -536,7 +607,6 @@
               .to(item, { opacity: 1, y: 0, duration: .9, clearProps: 'transform' }, 0)
               .to($('.wwd-card__media', item), { clipPath: 'inset(0% 0% 0% 0% round 0px)', duration: 1.1, ease: 'expo.inOut', clearProps: 'clipPath' }, .05)
               .to($('.wwd-card__title', item), { yPercent: 0, opacity: 1, duration: .9, clearProps: 'transform' }, .3)
-              .to($('.wwd-card p', item), { opacity: 1, y: 0, duration: .8, clearProps: 'transform' }, .42)
               .to($('.wwd-card__go', item), { scale: 1, rotate: 0, duration: .8, ease: 'back.out(1.8)', clearProps: 'transform' }, .5);
           });
         }
@@ -554,6 +624,31 @@
       gsap.to(kinMarks, { rotate: 360, ease: 'none',
         scrollTrigger: { trigger: '.kin', start: 'top bottom', end: 'bottom top', scrub: 1 } });
     }
+
+    // Section headings: words rise out of a mask, one after another.
+    $$('main h2:not(.visually-hidden)').forEach(function (h) {
+      if (h.closest('.hero')) return;
+      splitWords(h);
+      var words = $$('.w__in', h);
+      gsap.set(words, { yPercent: 110 });
+      ST.create({ trigger: h, start: 'top 88%', once: true,
+        onEnter: function () { gsap.to(words, { yPercent: 0, duration: .9, ease: 'expo.out', stagger: .06, clearProps: 'transform' }); } });
+    });
+
+    // Photo strip: the photos fan in from below, slightly rotated.
+    var stripItems = $$('.marquee__group:not([aria-hidden]) li');
+    if (stripItems.length) {
+      gsap.set(stripItems, { y: 60, rotate: function (i) { return i % 2 ? 4 : -4; }, opacity: 0 });
+      ST.create({ trigger: '.strip', start: 'top 80%', once: true,
+        onEnter: function () { gsap.to(stripItems, { y: 0, rotate: 0, opacity: 1, duration: 1, ease: 'back.out(1.4)', stagger: .07, clearProps: 'transform,opacity' }); } });
+    }
+
+    // Call buttons: a quick light sweep every few seconds.
+    $$('.btn--call').forEach(function (b, i) {
+      if (b.closest('.menu-sheet')) return;
+      b.classList.add('has-sheen');
+      gsap.fromTo(b, { '--sheen': '-60%' }, { '--sheen': '160%', duration: 1.1, ease: 'power2.inOut', repeat: -1, repeatDelay: 4.5, delay: 2 + i * .35 });
+    });
 
     // How it works: the rail fills as you read, each step lights up.
     var steps = $('.steps-wrap');
@@ -585,6 +680,7 @@
     initCopy();
     initMotion();
     initMagnetic();
+    initTilt();
   }
 
   // Loaded in <head> so .js/.motion are set before first paint. GSAP files
