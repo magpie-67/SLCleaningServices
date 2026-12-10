@@ -288,9 +288,9 @@
     var status = $('#filter-status');
     if (!chips.length || !cards.length) return;
     var seg = chips[0].closest('.segmented');
-    var nouns = { all: 'results', carpet: 'carpet results', couches: 'couch results', rugs: 'rug results', mattresses: 'mattress results' };
+    var nouns = { all: '', carpet: 'carpet ', couches: 'couch ', rugs: 'rug ', mattresses: 'bedhead ', pressure: 'outdoor ' };
 
-    // Hide filters with no photos behind them yet (rugs, mattresses).
+    // Hide any filter with no photos behind it.
     chips.forEach(function (c) {
       var f = c.getAttribute('data-filter');
       if (f !== 'all' && !$$('.card[data-service="' + f + '"]').length) c.parentElement.hidden = true;
@@ -318,7 +318,7 @@
             onEnter: function (els) { return window.gsap.fromTo(els, { opacity: 0, scale: .92 }, { opacity: 1, scale: 1, duration: .5, ease: 'power3.out' }); }
           });
         }
-        if (status) status.textContent = 'Showing ' + shown + ' ' + (nouns[f] || 'results');
+        if (status) status.textContent = 'Showing ' + shown + ' ' + (nouns[f] || '') + (shown === 1 ? 'result' : 'results');
       });
     });
   }

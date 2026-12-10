@@ -11,19 +11,20 @@
   <link rel="icon" href="images/favicon-192.png" sizes="192x192" type="image/png">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 
-  <!-- Social cards. Make og:image and og:url absolute once the domain is agreed (4.12, item 14). -->
+  <!-- Social cards. Uses the live pages.dev address; change these URLs if the site moves to its own domain. -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="SL Cleaning Services">
   <meta property="og:title" content="Carpet, Couch, Rug, Bond &amp; Pressure Cleaning | SL Cleaning Services, Logan">
   <meta property="og:description" content="Carpet, couch, rug, mattress, bond and high pressure cleaning across Logan and Brisbane. Call or text 0405 084 108.">
-  <meta property="og:image" content="images/og-image.jpg">
+  <meta property="og:image" content="https://slcleaningservices.pages.dev/images/og-image.jpg">
+  <meta property="og:url" content="https://slcleaningservices.pages.dev/services.html">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Grey carpet halfway through steam cleaning, cleaned wand stripes beside darker uncleaned carpet.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Carpet, Couch, Rug, Bond &amp; Pressure Cleaning | SL Cleaning Services, Logan">
   <meta name="twitter:description" content="Carpet, couch, rug, mattress, bond and high pressure cleaning across Logan and Brisbane. Call or text 0405 084 108.">
-  <meta name="twitter:image" content="images/og-image.jpg">
+  <meta name="twitter:image" content="https://slcleaningservices.pages.dev/images/og-image.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -163,11 +164,24 @@
     <section class="section service" id="rugs" aria-labelledby="rugs-title">
       <div class="wrap service__grid">
         <div class="service__media" data-in>
-          <!-- PHOTO NEEDED: swap this panel for a real rug before/after pair when the client supplies one. -->
-          <div class="no-photo">
-            <p class="no-photo__big">Rugs are the job our Google reviewers mention most.</p>
-            <p class="no-photo__small"><a href="https://www.google.com/maps/place/Sl+Cleaning+Services/@-27.7128506,153.1152575,17z/data=!4m6!3m5!1s0x6b9141c40a064b31:0xbb084e8c7c2f5e49">Read the reviews on Google</a></p>
-          </div>
+          <figure class="card">
+            <div class="card__media card__media--pair">
+              <div class="card__img">
+                <span class="tag glass">Rug</span>
+                <picture>
+                    <source type="image/webp" srcset="images/featured/rug-green-beige-patterned.webp">
+                    <img src="images/featured/rug-green-beige-patterned.jpg" width="972" height="1216" loading="lazy" alt="Green and beige patterned rug laid flat on a timber floor.">
+                  </picture>
+              </div>
+              <div class="card__img">
+                <span class="tag glass">Rugs</span>
+                <picture>
+                    <source type="image/webp" srcset="images/featured/rugs-three-on-driveway.webp">
+                    <img src="images/featured/rugs-three-on-driveway.jpg" width="972" height="1624" loading="lazy" alt="Three patterned rugs laid out flat on a concrete driveway in the sun.">
+                  </picture>
+              </div>
+            </div>
+          </figure>
         </div>
         <div class="service__text" data-in>
           <h2 id="rugs-title">Rug cleaning</h2>
@@ -181,10 +195,23 @@
     <section class="section service section--mist service--flip" id="mattresses" aria-labelledby="mattresses-title">
       <div class="wrap service__grid">
         <div class="service__media" data-in>
-          <!-- PHOTO NEEDED: swap this panel for a real mattress or bedhead before/after pair when the client supplies one. -->
-          <figure class="no-photo">
-            <blockquote class="service__quote"><p>&ldquo;Bed smells great also you can see the difference in one of the pics.&rdquo;</p></blockquote>
-            <figcaption class="no-photo__small">Google review</figcaption>
+          <figure class="card">
+            <div class="card__media card__media--pair">
+              <div class="card__img">
+                <span class="tag glass">Bedhead</span>
+                <picture>
+                    <source type="image/webp" srcset="images/featured/bedhead-white-tufted-bed-frame.webp">
+                    <img src="images/featured/bedhead-white-tufted-bed-frame.jpg" width="972" height="976" loading="lazy" alt="Light grey buttoned bedhead on a bed frame with timber slats, mattress off.">
+                  </picture>
+              </div>
+              <div class="card__img">
+                <span class="tag glass">Bedhead</span>
+                <picture>
+                    <source type="image/webp" srcset="images/featured/bedhead-grey-tufted.webp">
+                    <img src="images/featured/bedhead-grey-tufted.jpg" width="972" height="696" loading="lazy" alt="Dark grey buttoned fabric bedhead above a white mattress.">
+                  </picture>
+              </div>
+            </div>
           </figure>
         </div>
         <div class="service__text" data-in>
@@ -266,7 +293,7 @@
       <div class="site-footer__grid">
         <div>
           <a class="footer-logo" href="index.html">
-            <picture><source srcset="images/logo/sl-logo-480.webp" type="image/webp"><img src="images/logo/sl-logo-480.png" width="480" height="463" alt="SL Cleaning Services logo" loading="lazy"></picture>
+            <picture><source type="image/webp" srcset="images/logo/sl-logo-horizontal-96.webp 1x, images/logo/sl-logo-horizontal-192.webp 2x"><img src="images/logo/sl-logo-horizontal-96.png" srcset="images/logo/sl-logo-horizontal-96.png 1x, images/logo/sl-logo-horizontal-192.png 2x" width="316" height="96" alt="SL Cleaning Services, home" loading="lazy"></picture>
           </a>
           <p>Mobile carpet, couch, rug, bond and high pressure cleaning, based in Logan Reserve.</p>
         </div>

@@ -11,19 +11,20 @@
   <link rel="icon" href="images/favicon-192.png" sizes="192x192" type="image/png">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 
-  <!-- Social cards. Make og:image and og:url absolute once the domain is agreed (4.12, item 14). -->
+  <!-- Social cards. Uses the live pages.dev address; change these URLs if the site moves to its own domain. -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="SL Cleaning Services">
   <meta property="og:title" content="Contact SL Cleaning Services">
   <meta property="og:description" content="Call or text 0405 084 108 for a quote. We come to you across Logan and Brisbane.">
-  <meta property="og:image" content="images/og-image.jpg">
+  <meta property="og:image" content="https://slcleaningservices.pages.dev/images/og-image.jpg">
+  <meta property="og:url" content="https://slcleaningservices.pages.dev/contact.html">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Grey carpet halfway through steam cleaning, cleaned wand stripes beside darker uncleaned carpet.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Contact Us | SL Cleaning Services, Logan">
   <meta name="twitter:description" content="Call or text 0405 084 108 for a quote. We come to you across Logan and Brisbane.">
-  <meta name="twitter:image" content="images/og-image.jpg">
+  <meta name="twitter:image" content="https://slcleaningservices.pages.dev/images/og-image.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -102,14 +103,6 @@
         <!-- Only confirmed details are listed. To add more, uncomment the matching item below and fill it in:
              nothing goes live until the client confirms it (no guessed emails or social handles). -->
         <ul class="contact-list">
-          <li class="contact-item glass" data-in>
-            <span class="contact-item__label">Phone</span>
-            <a class="contact-item__value phone" href="tel:+61405084108">0405 084 108</a>
-          </li>
-          <li class="contact-item glass" data-in>
-            <span class="contact-item__label">Text</span>
-            <a class="contact-item__value phone" href="sms:+61405084108">0405 084 108</a>
-          </li>
           <!-- EMAIL (needs client confirmation)
           <li class="contact-item glass" data-in>
             <span class="contact-item__label">Email</span>
@@ -127,7 +120,7 @@
           </li> -->
           <li class="contact-item glass" data-in>
             <span class="contact-item__label">Instagram</span>
-            <a class="contact-item__value" href="https://www.instagram.com/slcleanings/">@slcleanings <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.2 5.2 20 12l-6.8 6.8-1.4-1.4 4.4-4.4H4v-2h12.2l-4.4-4.4z"/></svg></a>
+            <a class="contact-item__value contact-item__value--insta" href="https://www.instagram.com/slcleanings/" target="_blank" rel="noopener"><span class="insta-btn insta-btn--sm" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle class="insta-btn__dot" cx="17.4" cy="6.6" r="1.1"/></svg></span>@slcleanings<span class="visually-hidden"> (opens in a new tab)</span> <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.2 5.2 20 12l-6.8 6.8-1.4-1.4 4.4-4.4H4v-2h12.2l-4.4-4.4z"/></svg></a>
           </li>
           <!-- TIKTOK (handle starts "@slcleaningse..." on Google; needs the full handle)
           <li class="contact-item glass" data-in>
@@ -154,7 +147,7 @@
       <div class="site-footer__grid">
         <div>
           <a class="footer-logo" href="index.html">
-            <picture><source srcset="images/logo/sl-logo-480.webp" type="image/webp"><img src="images/logo/sl-logo-480.png" width="480" height="463" alt="SL Cleaning Services logo" loading="lazy"></picture>
+            <picture><source type="image/webp" srcset="images/logo/sl-logo-horizontal-96.webp 1x, images/logo/sl-logo-horizontal-192.webp 2x"><img src="images/logo/sl-logo-horizontal-96.png" srcset="images/logo/sl-logo-horizontal-96.png 1x, images/logo/sl-logo-horizontal-192.png 2x" width="316" height="96" alt="SL Cleaning Services, home" loading="lazy"></picture>
           </a>
           <p>Mobile carpet, couch, rug, bond and high pressure cleaning, based in Logan Reserve.</p>
         </div>
