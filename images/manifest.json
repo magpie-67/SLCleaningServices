@@ -41,7 +41,7 @@
       "pair_id": "pair-01-blue-lounge",
       "service": "couches",
       "used_on": "index.html tile; services.html #couches; results.html",
-      "notes": "Supplied as a 243px-wide Google thumbnail; enlarged 2x (Lanczos, no AI upscaling). Replace with the full-size original when available.",
+      "notes": "Supplied as a 243px-wide Google thumbnail; enlarged 4x with EDSR super-resolution (OpenCV dnn_superres) plus a light unsharp mask; nothing added or removed. Replace with the full-size original when available.",
       "source": "Google Business Profile — SL Cleaning Services"
     },
     {
@@ -55,7 +55,7 @@
       "pair_id": "pair-01-blue-lounge",
       "service": "couches",
       "used_on": "services.html #couches; results.html",
-      "notes": "Supplied as a 243px-wide Google thumbnail; enlarged 2x (Lanczos, no AI upscaling). Replace with the full-size original when available.",
+      "notes": "Supplied as a 243px-wide Google thumbnail; enlarged 4x with EDSR super-resolution (OpenCV dnn_superres) plus a light unsharp mask; nothing added or removed. Replace with the full-size original when available.",
       "source": "Google Business Profile — SL Cleaning Services"
     },
     {
@@ -69,7 +69,7 @@
       "pair_id": "pair-02-beige-chaise",
       "service": "couches",
       "used_on": "index.html teaser; results.html",
-      "notes": "Supplied as a 243px-wide Google thumbnail; enlarged 2x (Lanczos, no AI upscaling). Replace with the full-size original when available. Left half of the business's own before/after collage; their TikTok watermark (@slcleaningse...) cropped off.",
+      "notes": "Supplied as a 243px-wide Google thumbnail; enlarged 4x with EDSR super-resolution (OpenCV dnn_superres) plus a light unsharp mask; nothing added or removed. Replace with the full-size original when available. Left half of the business's own before/after collage; their TikTok watermark (@slcleaningse...) cropped off.",
       "source": "Google Business Profile — SL Cleaning Services"
     },
     {
@@ -83,7 +83,7 @@
       "pair_id": "pair-02-beige-chaise",
       "service": "couches",
       "used_on": "index.html teaser; results.html",
-      "notes": "Supplied as a 243px-wide Google thumbnail; enlarged 2x (Lanczos, no AI upscaling). Replace with the full-size original when available. Right half of the same collage.",
+      "notes": "Supplied as a 243px-wide Google thumbnail; enlarged 4x with EDSR super-resolution (OpenCV dnn_superres) plus a light unsharp mask; nothing added or removed. Replace with the full-size original when available. Right half of the same collage.",
       "source": "Google Business Profile — SL Cleaning Services"
     },
     {
@@ -97,7 +97,7 @@
       "pair_id": null,
       "service": "couches",
       "used_on": "index.html teaser; results.html",
-      "notes": "Supplied as a 243px-wide Google thumbnail; enlarged 2x (Lanczos, no AI upscaling). Replace with the full-size original when available.",
+      "notes": "Supplied as a 243px-wide Google thumbnail; enlarged 4x with EDSR super-resolution (OpenCV dnn_superres) plus a light unsharp mask; nothing added or removed. Replace with the full-size original when available.",
       "source": "Google Business Profile — SL Cleaning Services"
     },
     {
@@ -111,7 +111,7 @@
       "pair_id": null,
       "service": "couches",
       "used_on": "results.html",
-      "notes": "Supplied as a 243px-wide Google thumbnail; enlarged 2x (Lanczos, no AI upscaling). Replace with the full-size original when available. 9.jpg was an identical duplicate and was not used.",
+      "notes": "Supplied as a 243px-wide Google thumbnail; enlarged 4x with EDSR super-resolution (OpenCV dnn_superres) plus a light unsharp mask; nothing added or removed. Replace with the full-size original when available. 9.jpg was an identical duplicate and was not used.",
       "source": "Google Business Profile — SL Cleaning Services"
     },
     {
@@ -125,7 +125,7 @@
       "pair_id": null,
       "service": "carpet",
       "used_on": "index.html teaser; services.html #carpet; results.html; og-image.jpg",
-      "notes": "Full-resolution original (3024x4032), resized to 1200px long edge.",
+      "notes": "Full-resolution original (3024x4032), resized to 1200px long edge. Re-exported 1200x1600 from the full-size original with light sharpening (10 Dec 2026).",
       "source": "Google Business Profile — SL Cleaning Services"
     },
     {
@@ -139,7 +139,7 @@
       "pair_id": null,
       "service": "carpet",
       "used_on": "results.html",
-      "notes": "Supplied as a 243px-wide Google thumbnail; enlarged 2x (Lanczos, no AI upscaling). Replace with the full-size original when available.",
+      "notes": "Supplied as a 243px-wide Google thumbnail; enlarged 4x with EDSR super-resolution (OpenCV dnn_superres) plus a light unsharp mask; nothing added or removed. Replace with the full-size original when available.",
       "source": "Google Business Profile — SL Cleaning Services"
     },
     {
@@ -153,7 +153,7 @@
       "pair_id": null,
       "service": "carpet",
       "used_on": "index.html tile; services.html #carpet; results.html",
-      "notes": "Supplied as a 243px-wide Google thumbnail; enlarged 2x (Lanczos, no AI upscaling). Replace with the full-size original when available.",
+      "notes": "Supplied as a 243px-wide Google thumbnail; enlarged 4x with EDSR super-resolution (OpenCV dnn_superres) plus a light unsharp mask; nothing added or removed. Replace with the full-size original when available.",
       "source": "Google Business Profile — SL Cleaning Services"
     },
     {
