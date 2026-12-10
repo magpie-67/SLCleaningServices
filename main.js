@@ -450,6 +450,25 @@
   }
 
   /* ---------- GSAP choreography (only when motion is allowed) ---------- */
+  // Wraps each word of an element's text in <span class="w">, keeping inline tags such as <em>.
+  function splitWords(el) {
+    var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    var nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function (node) {
+      var frag = document.createDocumentFragment();
+      node.textContent.split(/(\s+)/).forEach(function (part) {
+        if (!part) return;
+        if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+        var span = document.createElement('span');
+        span.className = 'w';
+        span.textContent = part;
+        frag.appendChild(span);
+      });
+      node.parentNode.replaceChild(frag, node);
+    });
+  }
+
   function initMotion() {
     var gsap = window.gsap;
     if (!gsap || reduceMotion.matches) {
@@ -465,8 +484,13 @@
     var frame = $('[data-in="hero-frame"]');
     var tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
 
-    // Nav drops in.
-    tl.from('.nav-shell', { y: -24, opacity: 0, duration: .9 }, 0);
+    // Nav drops in; the swallow badge spins in after it.
+    tl.from('.nav-shell', { y: -24, opacity: 0, duration: .9 }, 0)
+      .from('.site-header .wordmark__mark', { rotate: -200, scale: .4, opacity: 0, duration: 1.2, ease: 'back.out(1.6)', clearProps: 'transform,opacity' }, .15);
+
+    // A light sweep across the gold words of the headline, once.
+    var shine = $('.gold-shine');
+    if (shine) tl.to(shine, { backgroundPosition: '0% 0', duration: 1.8, ease: 'power2.inOut' }, .9);
 
     // Copy rises out of a blur, in reading order.
     if (hero.length) {
@@ -536,6 +560,19 @@
           });
         }
       });
+    }
+
+    // Statement: every word is a span; they light up in reading order as the block scrolls past.
+    var fillEl = $('[data-fill]');
+    if (fillEl) {
+      splitWords(fillEl);
+      fillEl.classList.add('is-split');
+      var words = $$('.w', fillEl);
+      ST.create({ trigger: fillEl, start: 'top 82%', end: 'bottom 50%', scrub: true,
+        onUpdate: function (self) {
+          var n = Math.round(self.progress * words.length);
+          words.forEach(function (w, i) { w.classList.toggle('is-lit', i < n); });
+        } });
     }
 
     // How it works: the rail fills as you read, each step lights up.

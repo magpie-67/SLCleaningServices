@@ -200,14 +200,14 @@
   ],
   "media": [
     {
-      "file": "media/hero-silk.webm",
+      "file": "media/hero-gold.webm",
       "alt_formats": [
-        "media/hero-silk.mp4",
-        "media/hero-silk-poster.jpg"
+        "media/hero-gold.mp4",
+        "media/hero-gold-poster.jpg"
       ],
-      "shows": "Abstract flowing blue silk loop. Decorative hero background only, not a job photo.",
+      "shows": "Abstract flowing silk ribbon, recoloured gold on black to match the logo. Decorative hero background only, not a job photo.",
       "source": "Free background video \"Blue Silk\" from motionsites.ai/backgrounds",
-      "notes": "Re-encoded to 1280px, 10s loop, no audio; hue shifted toward the sea palette (ffmpeg hue=-30, sat 1.25). Plays only when motion is allowed."
+      "notes": "From the Blue Silk loop: greyscale, inverted, curves to crush the background, tinted to logo gold (#E8B83C). 1280px, 10s loop, no audio. Plays only when motion is allowed."
     }
   ],
   "logo": {
