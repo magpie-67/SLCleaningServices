@@ -169,6 +169,12 @@
       "used_on": "og:image / twitter:image on all pages",
       "notes": "The brief asked for the hero 'after' image here, but that is only a thumbnail; this is the only full-resolution photo available.",
       "source": "Google Business Profile — SL Cleaning Services"
+    },
+    {
+      "file": "images/featured/pressure-pavers-surface-cleaner-halfway.jpg",
+      "original_file": "images/source/uploads-2026-12-08/7.png",
+      "shows": "Front path pavers mid pressure clean with a surface cleaner; cleaned pavers light, the rest dark.",
+      "notes": "243px thumbnail enlarged 4x with EDSR plus a light unsharp mask. Used on the High pressure card (home) and section (services)."
     }
   ],
   "not_used": [
@@ -176,11 +182,6 @@
       "original_file": "images/source/uploads-2026-12-08/5.png",
       "shows": "Grey suede sectional, heavily marked, before cleaning.",
       "reason": "Before only, no matching after yet. Usable if the after turns up."
-    },
-    {
-      "original_file": "images/source/uploads-2026-12-08/7.png",
-      "shows": "Pavers being pressure washed with a surface cleaner.",
-      "reason": "Pressure washing is a service the client chose to leave off this site."
     },
     {
       "original_file": "images/source/uploads-2026-12-08/9.jpg",
