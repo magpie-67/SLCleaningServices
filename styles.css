@@ -1521,3 +1521,6 @@ body.is-locked { overflow: hidden; }
   .wwd-card:hover, .wwd-card:hover .wwd-card__go, .card:hover, .card:focus-within { transform: none; }
   .wwd-card:hover .wwd-card__media img, .wwd-card:hover .wwd-card__go svg, .card:hover .card__img img { transform: none; }
 }
+
+/* One line per service (replaces the bullet lists). */
+.service__line { margin: 0 0 1.75rem; max-width: 34rem; color: var(--ink-soft); font-size: 1.125rem; }
