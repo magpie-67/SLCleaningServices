@@ -65,14 +65,23 @@
     var sheet = $('#menu-sheet');
     if (!toggle || !sheet) return;
 
+    // Move the sheet out of the glass header: backdrop-filter there would trap
+    // position: fixed inside the header box instead of covering the screen.
+    var header = $('.site-header');
+    if (header && sheet.parentNode !== document.body) header.parentNode.insertBefore(sheet, header.nextSibling);
+    // Everything behind the open menu is made inert so focus stays in header + menu.
+    var behind = $$('body > main, body > footer, body > .call-bar, body > .skip-link');
+
     function isOpen() { return toggle.getAttribute('aria-expanded') === 'true'; }
     function setOpen(open, returnFocus) {
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
       toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
       sheet.hidden = !open;
+      document.documentElement.classList.toggle('menu-open', open);
+      behind.forEach(function (el) { if (open) el.setAttribute('inert', ''); else el.removeAttribute('inert'); });
       if (open && motionOK()) {
-        window.gsap.fromTo($$('li, .menu-sheet__actions', sheet), { y: 14, opacity: 0 },
-          { y: 0, opacity: 1, duration: .5, stagger: .05, ease: 'power3.out', clearProps: 'all' });
+        window.gsap.fromTo($$('li, .menu-sheet__actions', sheet), { y: 28, opacity: 0 },
+          { y: 0, opacity: 1, duration: .6, delay: .08, stagger: .06, ease: 'power3.out', clearProps: 'all' });
       }
       if (!open && returnFocus) toggle.focus();
     }
@@ -82,7 +91,10 @@
       if (e.key === 'Escape' && isOpen()) setOpen(false, true);
     });
     document.addEventListener('click', function (e) {
-      if (!isOpen() || sheet.contains(e.target) || toggle.contains(e.target)) return;
+      if (!isOpen()) return;
+      // A tap on a menu link navigates; close so the page behind is usable on back/forward cache.
+      if (e.target.closest && e.target.closest('#menu-sheet a')) { setOpen(false, false); return; }
+      if (sheet.contains(e.target) || toggle.contains(e.target) || (header && header.contains(e.target))) return;
       setOpen(false, true);
     });
     window.matchMedia('(min-width: 820px)').addEventListener('change', function (e) {
