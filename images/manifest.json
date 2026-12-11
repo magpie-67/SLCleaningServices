@@ -327,6 +327,14 @@
       "source": "images/source/client-logo-horizontal-2026-12-10.png (screenshot supplied by the client, 798x356)",
       "files": "images/logo/sl-logo-horizontal-96/192.png/webp and -full.png",
       "processing": "EDSR x4 upscale, light unsharp mask, white background removed (edge flood fill), padded so it isn't cropped tight. Replace with the original logo file if the client has one."
+    },
+    "share_image": {
+      "file": "images/og-logo.jpg",
+      "width": 1200,
+      "height": 630,
+      "made_from": "images/logo/sl-logo-horizontal-full.png",
+      "used_on": "og:image and twitter:image on all four pages (link previews in iMessage, WhatsApp, Facebook)",
+      "notes": "Client's horizontal logo centred on the site's cream background with a soft gold glow. Made 11 Dec 2026."
     }
   }
 }
