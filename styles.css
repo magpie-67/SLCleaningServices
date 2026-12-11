@@ -348,9 +348,14 @@ h2 .w__in { display: inline-block; }
   white-space: nowrap;
 }
 .kin__word--outline {
-  color: transparent;
-  -webkit-text-stroke: 2px var(--hivis);
+  /* Bricolage is a variable font with overlapping contours, so a plain stroke draws lines
+     inside letters. Paint the stroke first, then a fill in the section colour on top:
+     the inner lines are covered and only the outer edge of the stroke shows. */
+  color: var(--sea-deep);
+  -webkit-text-stroke: 4px var(--hivis);
+  paint-order: stroke fill;
 }
+@supports not (paint-order: stroke fill) { .kin__word--outline { color: var(--hivis); -webkit-text-stroke: 0; } }
 @media (forced-colors: active) { .kin__word--outline { color: CanvasText; -webkit-text-stroke: 0; } }
 .kin__mark {
   flex: none;
@@ -1576,3 +1581,40 @@ body.is-locked { overflow: hidden; }
 .price-pair { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 1.75rem; }
 .price-pair .price { margin: 0; }
 .wwd-card__price { margin: .7rem 0 0; color: var(--sea); font-size: 1.05rem; font-weight: 800; }
+
+/* Pest control (added 11 Dec 2026). No job photos yet, so a type panel of the pests
+   stands in for the photo: alternating cream and gold words. */
+.pest-words {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: .1em;
+  padding: 1.5rem 1.75rem;
+  overflow: hidden;
+  background: radial-gradient(90% 70% at 100% 0%, rgba(232, 184, 60, .28), transparent 60%), radial-gradient(70% 60% at 0% 100%, rgba(232, 184, 60, .14), transparent 60%), var(--sea-deep);
+}
+.pest-words span {
+  display: block;
+  color: var(--paper);
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 8.5vw, 3.6rem);
+  font-weight: 800;
+  line-height: .98;
+  letter-spacing: -.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.pest-words span:nth-child(even) { color: var(--hivis); }
+.pest-panel { min-height: 15rem; border-radius: var(--r-xl); box-shadow: var(--shadow-soft); }
+@media (min-width: 820px) { .pest-panel { min-height: 22rem; } }
+.wwd-card__media.pest-words { position: relative; }
+.wwd-card--pest .pest-words span { font-size: clamp(1.6rem, 3.2vw, 2.6rem); }
+.wwd-card__line { margin: .5rem 0 0; color: var(--ink-soft); font-size: 1rem; }
+@media (min-width: 960px) {
+  .wwd__item--wide { grid-column: 1 / -1; }
+  .wwd-card--pest .pest-words { flex-direction: row; flex-wrap: wrap; align-content: center; gap: .15em .5em; }
+}
+@media (max-width: 560px) {
+  .wwd-card--pest .wwd-card__media { aspect-ratio: auto; padding-block: 1.75rem; }
+}
+.price__amt--ask { font-size: 1.15rem; letter-spacing: 0; }
