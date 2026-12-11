@@ -1618,3 +1618,9 @@ body.is-locked { overflow: hidden; }
   .wwd-card--pest .wwd-card__media { aspect-ratio: auto; padding-block: 1.75rem; }
 }
 .price__amt--ask { font-size: 1.15rem; letter-spacing: 0; }
+
+/* Second number (confirmed by the client, 11 Dec 2026): a quieter line under the main one. */
+.call-panel .call-panel__alt { margin: -.1em 0 1.4em; font-size: 1.1rem; }
+.call-panel__alt a, .site-footer__alt a { color: var(--white); font-weight: 700; text-decoration: underline; text-decoration-color: rgba(232, 184, 60, .6); text-underline-offset: .2em; }
+.call-panel__alt a:hover, .site-footer__alt a:hover { color: var(--hivis); }
+.site-footer .site-footer__alt { margin-top: .5rem; }
