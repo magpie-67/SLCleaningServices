@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Get a Quote or Book | SL Cleaning Services, Logan</title>
+  <meta name="description" content="Request a quote or book a clean online with SL Cleaning Services: carpet, couch, rug, mattress, bond, high pressure cleaning and pest control across Logan and Brisbane.">
+  <meta name="theme-color" content="#121110">
+
+  <link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="images/favicon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+
+  <!-- Social cards. Uses the live pages.dev address; change these URLs if the site moves to its own domain. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SL Cleaning Services">
+  <meta property="og:title" content="Get a quote | SL Cleaning Services">
+  <meta property="og:description" content="Request a quote or book a clean online. We come to you across Logan and Brisbane.">
+  <meta property="og:image" content="https://slcleaningservices.pages.dev/images/og-logo-v2.jpg">
+  <meta property="og:url" content="https://slcleaningservices.pages.dev/quote.html">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="SL Cleaning Services logo">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Get a Quote or Book | SL Cleaning Services, Logan">
+  <meta name="twitter:description" content="Request a quote or book a clean online. We come to you across Logan and Brisbane.">
+  <meta name="twitter:image" content="https://slcleaningservices.pages.dev/images/og-logo-v2.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&amp;family=Figtree:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script src="main.js"></script>
+  <script src="vendor/gsap.min.js" defer></script>
+  <script src="vendor/ScrollTrigger.min.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="nav-shell glass">
+      <!-- Client's horizontal logo (supplied as a screenshot 10 Dec 2026; upscaled with EDSR, white background removed, padded). -->
+      <a class="wordmark" href="index.html" aria-label="SL Cleaning Services, home">
+        <picture><source type="image/webp" srcset="images/logo/sl-logo-horizontal-96.webp 1x, images/logo/sl-logo-horizontal-192.webp 2x"><img class="wordmark__logo" src="images/logo/sl-logo-horizontal-96.png" srcset="images/logo/sl-logo-horizontal-96.png 1x, images/logo/sl-logo-horizontal-192.png 2x" width="316" height="96" alt=""></picture>
+      </a>
+      <!-- Menu items are the owner's list (12 Dec 2026). -->
+      <nav class="site-nav" aria-label="Main">
+        <span class="nav-pill" aria-hidden="true"></span>
+        <ul class="site-nav__list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About us</a></li>
+          <li><a href="services.html">Our services</a></li>
+          <li><a href="results.html">Before &amp; after</a></li>
+          <li><a href="reviews.html">Reviews</a></li>
+          <li><a href="areas.html">Service areas</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <a class="insta-btn" href="https://www.instagram.com/slcleanings/" target="_blank" rel="noopener" aria-label="SL Cleaning Services on Instagram (opens in a new tab)">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle class="insta-btn__dot" cx="17.4" cy="6.6" r="1.1"/></svg>
+      </a>
+      <a class="btn btn--call header-call" href="quote.html" aria-current="page">Get a quote</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-sheet" aria-label="Open menu">
+        <span class="nav-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+      <div class="menu-sheet glass" id="menu-sheet" hidden>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About us</a></li>
+          <li><a href="services.html">Our services</a></li>
+          <li><a href="results.html">Before &amp; after</a></li>
+          <li><a href="reviews.html">Reviews</a></li>
+          <li><a href="areas.html">Service areas</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="menu-sheet__actions">
+          <a class="btn btn--call menu-sheet__quote" href="quote.html" aria-current="page">Get a quote</a>
+          <a class="btn btn--call" href="tel:+61405084108">Call</a>
+          <a class="btn btn--call" href="sms:+61405084108">Text</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-head on-dark" aria-labelledby="page-title">
+      <div class="wrap">
+        <h1 id="page-title" data-in="hero">Get a quote or book a clean</h1>
+        <p data-in="hero">Tell us what needs cleaning and when suits you. We'll call or text you back with a price and a time.</p>
+      </div>
+    </section>
+
+    <!-- Online quote and booking form (owner's request, 12 Dec 2026; replaces the brief's "no form").
+         Sent by email through FormSubmit (formsubmit.co, free, no account) to the business Gmail listed on the
+         client's own Wix site. FormSubmit emails that address once to confirm it: nothing is delivered until the
+         client clicks that link. After confirming, FormSubmit gives a random alias: swap it in for the email in
+         data-endpoint and action below so the address is not in the page source.
+         A booking here is a request: the client confirms the time by call or text. -->
+    <section class="section" aria-labelledby="form-title">
+      <div class="wrap quote-layout">
+        <div class="quote-form-wrap" data-in>
+          <h2 id="form-title" class="visually-hidden">Quote and booking form</h2>
+          <form class="quote-form" id="quote-form" action="https://formsubmit.co/slcleaningserviceaud@gmail.com" method="POST"
+                data-endpoint="https://formsubmit.co/ajax/slcleaningserviceaud@gmail.com" novalidate>
+            <input type="hidden" name="_subject" value="New request from the SL Cleaning website">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_next" value="https://slcleaningservices.pages.dev/quote.html?sent=1">
+            <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+            <fieldset class="field field--choice">
+              <legend>What do you need?</legend>
+              <div class="seg-choice">
+                <label for="type-quote"><input type="radio" id="type-quote" name="Request" value="Quote" checked><span>A quote</span></label>
+                <label for="type-book"><input type="radio" id="type-book" name="Request" value="Booking"><span>Book a clean</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="field" aria-describedby="svc-error">
+              <legend>Services <span class="req">(choose at least one)</span></legend>
+              <div class="check-grid">
+              <label class="check" for="svc-carpet"><input type="checkbox" id="svc-carpet" name="Services" value="Carpet cleaning"><span>Carpet cleaning</span></label>
+              <label class="check" for="svc-couch"><input type="checkbox" id="svc-couch" name="Services" value="Couch cleaning"><span>Couch cleaning</span></label>
+              <label class="check" for="svc-rug"><input type="checkbox" id="svc-rug" name="Services" value="Rug cleaning"><span>Rug cleaning</span></label>
+              <label class="check" for="svc-mattress"><input type="checkbox" id="svc-mattress" name="Services" value="Mattress or bedhead cleaning"><span>Mattress or bedhead cleaning</span></label>
+              <label class="check" for="svc-stain"><input type="checkbox" id="svc-stain" name="Services" value="Stain and odour treatment"><span>Stain and odour treatment</span></label>
+              <label class="check" for="svc-bond"><input type="checkbox" id="svc-bond" name="Services" value="Bond cleaning"><span>Bond cleaning</span></label>
+              <label class="check" for="svc-pressure"><input type="checkbox" id="svc-pressure" name="Services" value="High pressure cleaning"><span>High pressure cleaning</span></label>
+              <label class="check" for="svc-pest"><input type="checkbox" id="svc-pest" name="Services" value="Pest control"><span>Pest control</span></label>
+              <label class="check" for="svc-other"><input type="checkbox" id="svc-other" name="Services" value="Something else"><span>Something else</span></label>
+              </div>
+              <p class="field__error" id="svc-error" hidden>Choose at least one service.</p>
+            </fieldset>
+
+            <div class="field">
+              <label for="details">Tell us about the job <span class="opt">(optional)</span></label>
+              <textarea id="details" name="Details" rows="4" placeholder="For example: 3 bedrooms of carpet and a 3-seater couch"></textarea>
+            </div>
+
+            <div class="field-row">
+              <div class="field field--full">
+                <label for="suburb">Suburb</label>
+                <input type="text" id="suburb" name="Suburb" autocomplete="address-level2" required aria-describedby="suburb-error">
+                <p class="field__error" id="suburb-error" hidden>Enter your suburb.</p>
+              </div>
+              <div class="field">
+                <label for="date">Preferred date <span class="opt" data-opt-when="quote">(optional)</span></label>
+                <input type="date" id="date" name="Preferred date" aria-describedby="date-error">
+                <p class="field__error" id="date-error" hidden>Choose a date for your booking.</p>
+              </div>
+              <div class="field">
+                <label for="time">Preferred time <span class="opt">(optional)</span></label>
+                <select id="time" name="Preferred time">
+                  <option value="Any time">Any time</option>
+                  <option value="Morning">Morning</option>
+                  <option value="Midday">Midday</option>
+                  <option value="Afternoon">Afternoon</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="name">Your name</label>
+                <input type="text" id="name" name="Name" autocomplete="name" required aria-describedby="name-error">
+                <p class="field__error" id="name-error" hidden>Enter your name.</p>
+              </div>
+              <div class="field">
+                <label for="phone">Phone</label>
+                <input type="tel" id="phone" name="Phone" autocomplete="tel" inputmode="tel" required aria-describedby="phone-error">
+                <p class="field__error" id="phone-error" hidden>Enter a phone number we can call or text.</p>
+              </div>
+              <div class="field field--full">
+                <label for="email">Email <span class="opt">(optional)</span></label>
+                <input type="email" id="email" name="email" autocomplete="email" aria-describedby="email-error">
+                <p class="field__error" id="email-error" hidden>Check your email address.</p>
+              </div>
+            </div>
+
+            <p class="form-note">We'll only use these details to reply to you about this request. See our <a href="privacy.html">privacy policy</a>.</p>
+            <p class="form-note form-note--book" data-show-when="booking" hidden>Bookings are confirmed when we call or text you back.</p>
+
+            <div class="form-actions">
+              <button class="btn btn--call" type="submit"><span class="btn__label">Send request</span></button>
+            </div>
+            <div class="form-status" role="status" aria-live="polite" tabindex="-1"></div>
+          </form>
+        </div>
+
+        <aside class="quote-aside" data-in>
+          <div class="call-panel on-dark">
+            <h2 id="call-title">Rather call or text?</h2>
+            <p>It's the quickest way to a price.</p>
+            <a class="phone call-panel__number" href="tel:+61405084108">0405 084 108</a>
+            <p class="call-panel__alt">Or call <a class="phone" href="tel:+61466986000">0466 986 000</a></p>
+            <div class="call-panel__actions">
+              <a class="btn btn--call" href="tel:+61405084108">Call</a>
+              <a class="btn btn--call" href="sms:+61405084108">Text</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer on-dark">
+    <div class="wrap">
+      <div class="site-footer__grid">
+        <div>
+          <a class="footer-logo" href="index.html">
+            <picture><source type="image/webp" srcset="images/logo/sl-logo-horizontal-96.webp 1x, images/logo/sl-logo-horizontal-192.webp 2x"><img src="images/logo/sl-logo-horizontal-96.png" srcset="images/logo/sl-logo-horizontal-96.png 1x, images/logo/sl-logo-horizontal-192.png 2x" width="316" height="96" alt="SL Cleaning Services, home" loading="lazy"></picture>
+          </a>
+          <p>Mobile carpet, couch, rug, bond and high pressure cleaning, plus pest control, based in Logan Reserve.</p>
+        </div>
+        <div>
+          <a class="phone site-footer__phone" href="tel:+61405084108">0405 084 108</a>
+          <p><a href="sms:+61405084108">Send us a text</a></p>
+          <p class="site-footer__alt">Or call <a class="phone" href="tel:+61466986000">0466 986 000</a></p>
+          <p><a href="quote.html">Get a quote online</a></p>
+        </div>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About us</a></li>
+          <li><a href="services.html">Our services</a></li>
+          <li><a href="results.html">Before &amp; after</a></li>
+          <li><a href="reviews.html">Reviews</a></li>
+          <li><a href="areas.html">Service areas</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="quote.html">Get a quote</a></li>
+          <li><a href="https://search.google.com/local/reviews?placeid=ChIJMUsGCsRBkWsRSV4vfIxOCLs">Our Google reviews</a></li>
+          <li><a href="https://www.instagram.com/slcleanings/">Instagram</a></li>
+        </ul>
+      </div>
+      <p class="site-footer__legal">&copy; 2026 SL Cleaning Services <span aria-hidden="true">&middot;</span> <a href="privacy.html">Privacy policy</a></p>
+    </div>
+  </footer>
+
+  <aside class="call-bar glass" aria-label="Call, text or get a quote">
+    <a class="btn btn--call" href="tel:+61405084108">Call</a>
+    <a class="btn btn--call" href="sms:+61405084108">Text</a>
+    <a class="btn btn--call" href="quote.html">Quote</a>
+  </aside>
+</body>
+</html>

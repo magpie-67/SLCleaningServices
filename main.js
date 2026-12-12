@@ -97,7 +97,7 @@
       if (sheet.contains(e.target) || toggle.contains(e.target) || (header && header.contains(e.target))) return;
       setOpen(false, true);
     });
-    window.matchMedia('(min-width: 820px)').addEventListener('change', function (e) {
+    window.matchMedia('(min-width: 1200px)').addEventListener('change', function (e) {
       if (e.matches && isOpen()) setOpen(false, false);
     });
   }
@@ -712,6 +712,106 @@
     });
   }
 
+  /* ---------- Quote and booking form (quote.html) ----------
+     Validates in the page, then posts to FormSubmit's AJAX endpoint, which emails the business.
+     Without JS the form posts normally and FormSubmit redirects back with ?sent=1.
+     If sending fails, the visitor gets a ready-made text message instead, so nothing is lost. */
+  function initQuoteForm() {
+    var form = $('#quote-form');
+    if (!form) return;
+    var status = $('.form-status', form);
+    var btn = $('button[type="submit"]', form);
+    var label = $('.btn__label', btn);
+    var date = $('#date', form);
+    var bookNote = $('[data-show-when="booking"]', form);
+    var dateOpt = $('[data-opt-when="quote"]', form);
+
+    // No past dates.
+    var t = new Date();
+    if (date) date.min = t.getFullYear() + '-' + ('0' + (t.getMonth() + 1)).slice(-2) + '-' + ('0' + t.getDate()).slice(-2);
+
+    function isBooking() { var r = $('input[name="Request"]:checked', form); return r && r.value === 'Booking'; }
+    function syncType() {
+      var b = isBooking();
+      if (bookNote) bookNote.hidden = !b;
+      if (dateOpt) dateOpt.hidden = b;
+      if (date) date.required = b;
+    }
+    $$('input[name="Request"]', form).forEach(function (r) { r.addEventListener('change', syncType); });
+    syncType();
+
+    if (/[?&]sent=1/.test(location.search)) showStatus('ok', 'Thanks, your request has been sent. We\'ll call or text you back soon.');
+
+    function showStatus(kind, html) {
+      status.className = 'form-status form-status--' + kind;
+      status.innerHTML = html;
+      status.focus();
+    }
+    function setError(input, errId, bad) {
+      var err = document.getElementById(errId);
+      if (input) { if (bad) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid'); }
+      if (err) err.hidden = !bad;
+      return bad;
+    }
+    function validate() {
+      var first = null;
+      function check(input, errId, bad) { if (setError(input, errId, bad) && !first) first = input; }
+      var svcs = $$('input[name="Services"]:checked', form);
+      check($('input[name="Services"]', form), 'svc-error', svcs.length === 0);
+      var suburb = $('#suburb', form), name = $('#name', form), phone = $('#phone', form), email = $('#email', form);
+      check(suburb, 'suburb-error', !suburb.value.trim());
+      check(date, 'date-error', isBooking() && !date.value);
+      check(name, 'name-error', !name.value.trim());
+      check(phone, 'phone-error', phone.value.replace(/[^0-9]/g, '').length < 8);
+      check(email, 'email-error', !!email.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim()));
+      return first;
+    }
+    // Once a field has been flagged, clear the flag as soon as it is fixed.
+    form.addEventListener('input', function (e) {
+      if (e.target.getAttribute('aria-invalid') === 'true' || e.target.name === 'Services') validate();
+    });
+    form.addEventListener('change', function (e) { if (e.target.name === 'Services') validate(); });
+
+    function smsBody() {
+      var d = new FormData(form);
+      var lines = [d.get('Request') === 'Booking' ? 'Booking request' : 'Quote request'];
+      lines.push('Services: ' + d.getAll('Services').join(', '));
+      ['Details', 'Suburb', 'Preferred date', 'Preferred time', 'Name'].forEach(function (k) {
+        var v = (d.get(k) || '').toString().trim();
+        if (v) lines.push(k + ': ' + v);
+      });
+      return lines.join('\n');
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var bad = validate();
+      if (bad) {
+        showStatus('err', 'Please check the highlighted fields.');
+        bad.focus();
+        return;
+      }
+      if ($('input[name="_honey"]', form).value) return;
+      btn.disabled = true;
+      label.textContent = 'Sending…';
+      var data = new FormData(form);
+      data.set('Services', data.getAll('Services').join(', '));
+      fetch(form.getAttribute('data-endpoint'), { method: 'POST', body: data, headers: { Accept: 'application/json' } })
+        .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+        .then(function (res) {
+          if (!res.ok || String(res.j.success) !== 'true') throw new Error(res.j && res.j.message);
+          form.reset();
+          syncType();
+          showStatus('ok', 'Thanks, your request has been sent. We\'ll call or text you back soon.');
+        })
+        .catch(function () {
+          var href = 'sms:+61405084108?&body=' + encodeURIComponent(smsBody());
+          showStatus('err', 'Sorry, that didn\'t send. <a href="' + href + '">Send it as a text instead</a> or call <a href="tel:+61405084108">0405 084 108</a>.');
+        })
+        .then(function () { btn.disabled = false; label.textContent = 'Send request'; });
+    });
+  }
+
   function init() {
     initHeader();
     initNavPill();
@@ -725,6 +825,7 @@
     initLightbox();
     initSmoothScroll();
     initCopy();
+    initQuoteForm();
     initMotion();
     initMagnetic();
     initTilt();
