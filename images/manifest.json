@@ -315,6 +315,50 @@
       "shows": "Abstract flowing silk ribbon, recoloured gold on black to match the logo. Decorative hero background only, not a job photo.",
       "source": "Free background video \"Blue Silk\" from motionsites.ai/backgrounds",
       "notes": "From the Blue Silk loop: greyscale, inverted, curves to crush the background, tinted to logo gold (#E8B83C). 1280px, 10s loop, no audio. Plays only when motion is allowed."
+    },
+    {
+      "file": "pests/ant.jpg",
+      "alt_formats": [
+        "pests/ant.webp"
+      ],
+      "shows": "A red wood ant on a leaf. Illustrates the pest control service; not an SL job photo.",
+      "source": "https://commons.wikimedia.org/wiki/File:A_Formica_rufa_sideview.jpg",
+      "author": "Richard Bartz",
+      "licence": "CC BY-SA 2.5",
+      "notes": "960px Commons thumbnail, cropped to 4:3, 800x600, light unsharp mask. Credited in the footer of index.html and services.html. Replace with real job photos when the client sends some."
+    },
+    {
+      "file": "pests/cockroach.jpg",
+      "alt_formats": [
+        "pests/cockroach.webp"
+      ],
+      "shows": "A cockroach on a white surface. Illustrates the pest control service; not an SL job photo.",
+      "source": "https://commons.wikimedia.org/wiki/File:Cockroach_July_2013-1.jpg",
+      "author": "Alvesgaspar",
+      "licence": "CC BY-SA 3.0",
+      "notes": "960px Commons thumbnail, cropped to 4:3, 800x600, light unsharp mask. Credited in the footer of index.html and services.html. Replace with real job photos when the client sends some."
+    },
+    {
+      "file": "pests/huntsman-spider.jpg",
+      "alt_formats": [
+        "pests/huntsman-spider.webp"
+      ],
+      "shows": "A huntsman spider on dry leaves. Illustrates the pest control service; not an SL job photo.",
+      "source": "https://commons.wikimedia.org/wiki/File:Huntsman_spider_(Sparassidae_sp.)_Ankasa.jpg",
+      "author": "Charles J. Sharp",
+      "licence": "CC BY-SA 4.0",
+      "notes": "960px Commons thumbnail, cropped to 4:3, 800x600, light unsharp mask. Credited in the footer of index.html and services.html. Replace with real job photos when the client sends some."
+    },
+    {
+      "file": "pests/brown-rat.jpg",
+      "alt_formats": [
+        "pests/brown-rat.webp"
+      ],
+      "shows": "A brown rat at the edge of water. Illustrates the pest control service; not an SL job photo.",
+      "source": "https://commons.wikimedia.org/wiki/File:Brown_rat_(Rattus_norvegicus)_Drenthe_2.jpg",
+      "author": "Charles J. Sharp",
+      "licence": "CC BY-SA 4.0",
+      "notes": "960px Commons thumbnail, cropped to 4:3, 800x600, light unsharp mask. Credited in the footer of index.html and services.html. Replace with real job photos when the client sends some."
     }
   ],
   "logo": {

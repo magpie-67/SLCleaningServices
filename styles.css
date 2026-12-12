@@ -1582,41 +1582,63 @@ body.is-locked { overflow: hidden; }
 .price-pair .price { margin: 0; }
 .wwd-card__price { margin: .7rem 0 0; color: var(--sea); font-size: 1.05rem; font-weight: 800; }
 
-/* Pest control (added 11 Dec 2026). No job photos yet, so a type panel of the pests
-   stands in for the photo: alternating cream and gold words. */
-.pest-words {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: .1em;
-  padding: 1.5rem 1.75rem;
+/* Pest control (added 11 Dec 2026). No job photos yet, so a 2 x 2 grid of the pests
+   themselves (free-licence photos, credited in the footer), each with a gold label. */
+.pest-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
   overflow: hidden;
-  background: radial-gradient(90% 70% at 100% 0%, rgba(232, 184, 60, .28), transparent 60%), radial-gradient(70% 60% at 0% 100%, rgba(232, 184, 60, .14), transparent 60%), var(--sea-deep);
+  background: var(--sea-deep);
 }
-.pest-words span {
-  display: block;
+.pest-grid__item { position: relative; margin: 0; overflow: hidden; }
+.pest-grid__item picture, .pest-grid__item img { display: block; width: 100%; height: 100%; }
+.pest-grid__item img { aspect-ratio: 4 / 3; object-fit: cover; transition: transform .9s var(--ease-expo); }
+.pest-grid__item::after {
+  content: "";
+  position: absolute;
+  inset: 45% 0 0;
+  background: linear-gradient(to top, rgba(18, 17, 16, .82), transparent);
+  pointer-events: none;
+}
+.pest-grid__label {
+  position: absolute;
+  left: .8rem;
+  bottom: .6rem;
+  z-index: 1;
   color: var(--paper);
   font-family: var(--font-display);
-  font-size: clamp(2rem, 8.5vw, 3.6rem);
+  font-size: clamp(1rem, 3.6vw, 1.35rem);
   font-weight: 800;
-  line-height: .98;
-  letter-spacing: -.02em;
+  letter-spacing: -.01em;
   text-transform: uppercase;
-  white-space: nowrap;
 }
-.pest-words span:nth-child(even) { color: var(--hivis); }
-.pest-panel { min-height: 15rem; border-radius: var(--r-xl); box-shadow: var(--shadow-soft); }
-@media (min-width: 820px) { .pest-panel { min-height: 22rem; } }
-.wwd-card__media.pest-words { position: relative; }
-.wwd-card--pest .pest-words span { font-size: clamp(1.6rem, 3.2vw, 2.6rem); }
+.pest-grid__item:nth-child(even) .pest-grid__label { color: var(--hivis); }
+.pest-grid--panel { border-radius: var(--r-xl); box-shadow: var(--shadow-soft); }
+@media (hover: hover) and (pointer: fine) {
+  .pest-grid__item:hover img, .wwd-card:hover .pest-grid__item img { transform: scale(1.05); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pest-grid__item img { transition: none; }
+  .pest-grid__item:hover img, .wwd-card:hover .pest-grid__item img { transform: none; }
+}
+/* In the home card the grid fills the media slot; the slot's own aspect ratio is dropped. */
+.wwd-card__media--pests { aspect-ratio: auto; }
+.wwd-card__media--pests .pest-grid { height: 100%; }
+.wwd-card__media--pests .pest-grid__item img { position: static; inset: auto; height: 100%; }
 .wwd-card__line { margin: .5rem 0 0; color: var(--ink-soft); font-size: 1rem; }
 @media (min-width: 960px) {
   .wwd__item--wide { grid-column: 1 / -1; }
-  .wwd-card--pest .pest-words { flex-direction: row; flex-wrap: wrap; align-content: center; gap: .15em .5em; }
+  .wwd-card--pest .wwd-card__media--pests { display: flex; }
+  .wwd-card--pest .pest-grid { flex: 1; grid-template-columns: repeat(4, 1fr); }
+  .wwd-card--pest .pest-grid__item img { aspect-ratio: 3 / 4; }
+  .wwd-card--pest .pest-grid__label { left: .6rem; bottom: .55rem; font-size: clamp(.8rem, 1.05vw, 1.05rem); }
 }
-@media (max-width: 560px) {
-  .wwd-card--pest .wwd-card__media { aspect-ratio: auto; padding-block: 1.75rem; }
-}
+.site-footer .site-footer__credit { margin-top: 1.25rem; font-size: .8rem; opacity: .75; }
+.site-footer__credit a { color: inherit; text-decoration: underline; text-underline-offset: .15em; }
 .price__amt--ask { font-size: 1.15rem; letter-spacing: 0; }
 
 /* Second number (confirmed by the client, 11 Dec 2026): a quieter line under the main one. */
