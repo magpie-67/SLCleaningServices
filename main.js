@@ -589,14 +589,15 @@
 
     if (!ST) { root.classList.remove('motion'); return; }
 
-    // Sections below the hero: one quiet blur-rise each, in batches.
+    // Sections below the hero: one quiet rise each, in batches. Transform and opacity
+    // only: an animated blur repaints the whole block every frame and stutters on phones.
     var reveal = $$('[data-in]:not([data-in="hero"]):not([data-in="hero-frame"])');
-    gsap.set(reveal, { opacity: 0, y: 34, filter: 'blur(8px)' });
+    gsap.set(reveal, { opacity: 0, y: 28 });
     ST.batch(reveal, {
       start: 'top 88%',
       once: true,
       onEnter: function (batch) {
-        gsap.to(batch, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 1, stagger: .09, ease: 'expo.out', clearProps: 'filter,transform' });
+        gsap.to(batch, { opacity: 1, y: 0, duration: .9, stagger: .09, ease: 'expo.out', clearProps: 'transform,opacity' });
       }
     });
 
@@ -655,11 +656,19 @@
         onEnter: function () { gsap.to(stripItems, { y: 0, rotate: 0, opacity: 1, duration: 1, ease: 'back.out(1.4)', stagger: .07, clearProps: 'transform,opacity' }); } });
     }
 
-    // Call buttons: a quick light sweep every few seconds.
-    $$('.btn--call').forEach(function (b, i) {
+    // Call buttons: a light sweep runs twice when a button scrolls into view, then rests.
+    // No endless loops: decorative motion that never stops is distracting and keeps
+    // repainting buttons that are off screen.
+    $$('.btn--call').forEach(function (b) {
       if (b.closest('.menu-sheet')) return;
       b.classList.add('has-sheen');
-      gsap.fromTo(b, { '--sheen': '-60%' }, { '--sheen': '160%', duration: 1.1, ease: 'power2.inOut', repeat: -1, repeatDelay: 4.5, delay: 2 + i * .35 });
+      var sweep = gsap.fromTo(b, { '--sheen': '-60%' }, { '--sheen': '160%', duration: 1.1, ease: 'power2.inOut', repeat: 1, repeatDelay: 2.5, paused: true,
+        onComplete: function () { gsap.set(b, { '--sheen': '-60%' }); } });
+      ST.create({ trigger: b, start: 'top 92%', end: 'bottom 8%',
+        onEnter: function () { sweep.delay(.6).restart(true); },
+        onEnterBack: function () { sweep.delay(.3).restart(true); },
+        onLeave: function () { sweep.pause(0); },
+        onLeaveBack: function () { sweep.pause(0); } });
     });
 
     // How it works: the rail fills as you read, each step lights up.
@@ -674,7 +683,21 @@
     }
 
     root.classList.remove('motion');
+    // Web fonts swap in after first layout and change heading heights: re-measure then,
+    // and again once images have loaded.
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ST.refresh(); });
     window.addEventListener('load', function () { ST.refresh(); });
+
+    // If the visitor turns on reduced motion while the page is open, stop everything and
+    // show the final state at once (the same result as loading with it already on).
+    reduceMotion.addEventListener('change', function (e) {
+      if (!e.matches) return;
+      ST.getAll().forEach(function (t) { t.kill(); });
+      var moved = $$('[data-in], [data-wwd], [data-wwd] *, .w__in, .marquee__group li, [data-kin], .kin__mark, .steps__fill, .btn--call, .ba, .nav-shell, .site-header .wordmark__logo, .site-header .insta-btn');
+      gsap.killTweensOf(moved);
+      gsap.set(moved, { clearProps: 'transform,opacity,filter,clipPath,--sheen' });
+      $$('.steps li').forEach(function (li) { li.classList.add('is-reached'); });
+    });
   }
 
   function init() {
