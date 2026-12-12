@@ -1747,3 +1747,26 @@ body.is-locked { overflow: hidden; }
 .prose__date { font-weight: 700; color: var(--ink) !important; }
 .contact > * { min-width: 0; }
 .contact-item__value[href^="mailto:"] { overflow-wrap: anywhere; }
+
+/* Live booking (client's Wix Bookings calendars) */
+.service__actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+.book-btn svg { width: 18px; height: 18px; fill: currentColor; margin-left: .35rem; }
+.book-grid { display: grid; gap: .75rem; margin: 0; padding: 0; list-style: none; }
+@media (min-width: 640px) { .book-grid { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1024px) { .book-grid { grid-template-columns: repeat(4, 1fr); } }
+.book-card {
+  display: grid; gap: 1.5rem; align-content: space-between; height: 100%; min-height: 9rem;
+  padding: 1.4rem 1.5rem; border-radius: var(--r-lg);
+  background: linear-gradient(160deg, var(--sea-deep), var(--sea-mid)); color: var(--white);
+  text-decoration: none; box-shadow: var(--shadow-soft);
+  transition: transform .4s var(--ease-out), box-shadow .4s var(--ease-out);
+}
+.book-card__name { font-family: var(--font-display); font-size: clamp(1.3rem, 2vw, 1.6rem); font-weight: 800; letter-spacing: -.02em; line-height: 1.1; }
+.book-card__go { display: inline-flex; align-items: center; gap: .4rem; color: var(--hivis); font-weight: 800; }
+.book-card__go svg { width: 20px; height: 20px; fill: currentColor; transition: transform .4s var(--ease-spring); }
+.book-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lift); }
+.book-card:hover .book-card__go svg { transform: translateX(4px); }
+.book-card:focus-visible { outline: 3px solid var(--sea); outline-offset: 4px; }
+.book-now__other { margin-top: 1.5rem; color: var(--ink-soft); }
+.quote-form__title { margin: 0; font-size: clamp(1.6rem, 3vw, 2.2rem); }
+@media (prefers-reduced-motion: reduce) { .book-card, .book-card__go svg { transition: none; } .book-card:hover { transform: none; } }

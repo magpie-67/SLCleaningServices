@@ -91,16 +91,55 @@
       </div>
     </section>
 
+    <!-- LIVE BOOKING (owner's request, 12 Dec 2026): these open the client's own Wix Bookings calendars, where the
+         customer picks a free time and it is booked straight away. Times, availability, confirmation emails and
+         cancellations are all managed in his Wix account. Services without a Wix calendar use the request form below. -->
+    <section class="section book-now" aria-labelledby="book-title">
+      <div class="wrap">
+        <div class="section__head" data-in>
+          <h2 id="book-title">Book a time online</h2>
+          <p>Pick a free time and you're booked. Opens our booking calendar.</p>
+        </div>
+        <ul class="book-grid" data-in>
+          <li>
+            <a class="book-card" href="https://australiacleaning.wixsite.com/audbne/booking-calendar/carpet-cleaning" target="_blank" rel="noopener">
+              <span class="book-card__name">Carpet cleaning</span>
+              <span class="book-card__go">See times<span class="visually-hidden"> (opens in a new tab)</span> <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.2 5.2 20 12l-6.8 6.8-1.4-1.4 4.4-4.4H4v-2h12.2l-4.4-4.4z"/></svg></span>
+            </a>
+          </li>
+          <li>
+            <a class="book-card" href="https://australiacleaning.wixsite.com/audbne/booking-calendar/couch-and-rug-cleaning" target="_blank" rel="noopener">
+              <span class="book-card__name">Couch and rug cleaning</span>
+              <span class="book-card__go">See times<span class="visually-hidden"> (opens in a new tab)</span> <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.2 5.2 20 12l-6.8 6.8-1.4-1.4 4.4-4.4H4v-2h12.2l-4.4-4.4z"/></svg></span>
+            </a>
+          </li>
+          <li>
+            <a class="book-card" href="https://australiacleaning.wixsite.com/audbne/booking-calendar/bond-cleaning" target="_blank" rel="noopener">
+              <span class="book-card__name">Bond cleaning</span>
+              <span class="book-card__go">See times<span class="visually-hidden"> (opens in a new tab)</span> <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.2 5.2 20 12l-6.8 6.8-1.4-1.4 4.4-4.4H4v-2h12.2l-4.4-4.4z"/></svg></span>
+            </a>
+          </li>
+          <li>
+            <a class="book-card" href="https://australiacleaning.wixsite.com/audbne/booking-calendar/high-pressure-cleaning" target="_blank" rel="noopener">
+              <span class="book-card__name">High pressure cleaning</span>
+              <span class="book-card__go">See times<span class="visually-hidden"> (opens in a new tab)</span> <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.2 5.2 20 12l-6.8 6.8-1.4-1.4 4.4-4.4H4v-2h12.2l-4.4-4.4z"/></svg></span>
+            </a>
+          </li>
+        </ul>
+        <p class="book-now__other" data-in>Need mattresses, bedheads, stains and odours, pest control or something else? Use the form below, or call or text <a class="phone" href="tel:+61405084108">0405 084 108</a>.</p>
+      </div>
+    </section>
+
     <!-- Online quote and booking form (owner's request, 12 Dec 2026; replaces the brief's "no form").
          Sent by email through FormSubmit (formsubmit.co, free, no account) to the business Gmail listed on the
          client's own Wix site. FormSubmit emails that address once to confirm it: nothing is delivered until the
          client clicks that link. After confirming, FormSubmit gives a random alias: swap it in for the email in
          data-endpoint and action below so the address is not in the page source.
          A booking here is a request: the client confirms the time by call or text. -->
-    <section class="section" aria-labelledby="form-title">
+    <section class="section section--mist" aria-labelledby="form-title">
       <div class="wrap quote-layout">
         <div class="quote-form-wrap" data-in>
-          <h2 id="form-title" class="visually-hidden">Quote and booking form</h2>
+          <h2 id="form-title" class="quote-form__title">Ask for a quote or a booking</h2>
           <form class="quote-form" id="quote-form" action="https://formsubmit.co/slcleaningserviceaud@gmail.com" method="POST"
                 data-endpoint="https://formsubmit.co/ajax/slcleaningserviceaud@gmail.com" novalidate>
             <input type="hidden" name="_subject" value="New request from the SL Cleaning website">
@@ -178,7 +217,7 @@
             </div>
 
             <p class="form-note">We'll only use these details to reply to you about this request. See our <a href="privacy.html">privacy policy</a>.</p>
-            <p class="form-note form-note--book" data-show-when="booking" hidden>Bookings are confirmed when we call or text you back.</p>
+            <p class="form-note form-note--book" data-show-when="booking" hidden>Booking requests are confirmed when we call or text you back. For carpet, couch and rug, bond or high pressure cleaning you can <a href="#book-title">pick a time online</a> instead.</p>
 
             <div class="form-actions">
               <button class="btn btn--call" type="submit"><span class="btn__label">Send request</span></button>
