@@ -589,17 +589,33 @@
 
     if (!ST) { root.classList.remove('motion'); return; }
 
-    // Sections below the hero: one quiet rise each, in batches. Transform and opacity
-    // only: an animated blur repaints the whole block every frame and stutters on phones.
+    // Sections below the hero: each block rises out of a blur and settles into focus.
     var reveal = $$('[data-in]:not([data-in="hero"]):not([data-in="hero-frame"])');
-    gsap.set(reveal, { opacity: 0, y: 28 });
+    gsap.set(reveal, { opacity: 0, y: 48, scale: .97, filter: 'blur(14px)' });
     ST.batch(reveal, {
-      start: 'top 88%',
+      start: 'top 90%',
       once: true,
       onEnter: function (batch) {
-        gsap.to(batch, { opacity: 1, y: 0, duration: .9, stagger: .09, ease: 'expo.out', clearProps: 'transform,opacity' });
+        gsap.to(batch, { opacity: 1, y: 0, scale: 1, filter: 'blur(0px)', duration: 1.1, stagger: .1, ease: 'expo.out', clearProps: 'transform,opacity,filter' });
       }
     });
+
+    // Job photos: each photo wipes open from the bottom, one after another.
+    $$('.card').forEach(function (card) {
+      var imgs = $$('.card__img', card);
+      if (!imgs.length) return;
+      gsap.set(imgs, { clipPath: 'inset(100% 0% 0% 0%)' });
+      ST.create({ trigger: card, start: 'top 88%', once: true,
+        onEnter: function () { gsap.to(imgs, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.2, ease: 'expo.inOut', stagger: .15, delay: .15, clearProps: 'clipPath' }); } });
+    });
+
+    // A thin gold bar along the top shows how far down the page you are.
+    var bar = document.createElement('div');
+    bar.className = 'scroll-progress';
+    bar.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(bar);
+    gsap.fromTo(bar, { scaleX: 0 }, { scaleX: 1, ease: 'none',
+      scrollTrigger: { trigger: document.documentElement, start: 'top top', end: 'bottom bottom', scrub: .3 } });
 
     // What we do: cards rise in turn; inside each, the photo wipes open, the title lifts, the arrow spins in.
     var wwd = $$('[data-wwd]');
@@ -643,9 +659,9 @@
       if (h.closest('.hero')) return;
       splitWords(h);
       var words = $$('.w__in', h);
-      gsap.set(words, { yPercent: 110 });
+      gsap.set(words, { yPercent: 110, rotate: 6, transformOrigin: '0% 100%' });
       ST.create({ trigger: h, start: 'top 88%', once: true,
-        onEnter: function () { gsap.to(words, { yPercent: 0, duration: .9, ease: 'expo.out', stagger: .06, clearProps: 'transform' }); } });
+        onEnter: function () { gsap.to(words, { yPercent: 0, rotate: 0, duration: 1, ease: 'expo.out', stagger: .07, clearProps: 'transform' }); } });
     });
 
     // Photo strip: the photos fan in from below, slightly rotated.
@@ -656,19 +672,14 @@
         onEnter: function () { gsap.to(stripItems, { y: 0, rotate: 0, opacity: 1, duration: 1, ease: 'back.out(1.4)', stagger: .07, clearProps: 'transform,opacity' }); } });
     }
 
-    // Call buttons: a light sweep runs twice when a button scrolls into view, then rests.
-    // No endless loops: decorative motion that never stops is distracting and keeps
-    // repainting buttons that are off screen.
+    // Call buttons: a light sweep keeps passing over each button while it is on screen,
+    // and stops when it scrolls away so off-screen buttons cost nothing.
     $$('.btn--call').forEach(function (b) {
       if (b.closest('.menu-sheet')) return;
       b.classList.add('has-sheen');
-      var sweep = gsap.fromTo(b, { '--sheen': '-60%' }, { '--sheen': '160%', duration: 1.1, ease: 'power2.inOut', repeat: 1, repeatDelay: 2.5, paused: true,
-        onComplete: function () { gsap.set(b, { '--sheen': '-60%' }); } });
-      ST.create({ trigger: b, start: 'top 92%', end: 'bottom 8%',
-        onEnter: function () { sweep.delay(.6).restart(true); },
-        onEnterBack: function () { sweep.delay(.3).restart(true); },
-        onLeave: function () { sweep.pause(0); },
-        onLeaveBack: function () { sweep.pause(0); } });
+      var sweep = gsap.fromTo(b, { '--sheen': '-60%' }, { '--sheen': '160%', duration: .9, ease: 'power2.inOut', repeat: -1, repeatDelay: 1.6, paused: true });
+      ST.create({ trigger: b, start: 'top bottom', end: 'bottom top',
+        onToggle: function (self) { if (self.isActive) sweep.play(); else sweep.pause(0); } });
     });
 
     // How it works: the rail fills as you read, each step lights up.
@@ -693,10 +704,11 @@
     reduceMotion.addEventListener('change', function (e) {
       if (!e.matches) return;
       ST.getAll().forEach(function (t) { t.kill(); });
-      var moved = $$('[data-in], [data-wwd], [data-wwd] *, .w__in, .marquee__group li, [data-kin], .kin__mark, .steps__fill, .btn--call, .ba, .nav-shell, .site-header .wordmark__logo, .site-header .insta-btn');
+      var moved = $$('[data-in], [data-wwd], [data-wwd] *, .w__in, .marquee__group li, [data-kin], .kin__mark, .steps__fill, .btn--call, .ba, .nav-shell, .site-header .wordmark__logo, .site-header .insta-btn, .card__img');
       gsap.killTweensOf(moved);
       gsap.set(moved, { clearProps: 'transform,opacity,filter,clipPath,--sheen' });
       $$('.steps li').forEach(function (li) { li.classList.add('is-reached'); });
+      var bar2 = $('.scroll-progress'); if (bar2) bar2.hidden = true;
     });
   }
 

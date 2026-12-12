@@ -1624,3 +1624,12 @@ body.is-locked { overflow: hidden; }
 .call-panel__alt a, .site-footer__alt a { color: var(--white); font-weight: 700; text-decoration: underline; text-decoration-color: rgba(232, 184, 60, .6); text-underline-offset: .2em; }
 .call-panel__alt a:hover, .site-footer__alt a:hover { color: var(--hivis); }
 .site-footer .site-footer__alt { margin-top: .5rem; }
+
+/* Reading progress: a thin gold bar along the top edge, filled by main.js as you scroll. */
+.scroll-progress {
+  position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 60;
+  background: linear-gradient(90deg, var(--sea-light), var(--hivis));
+  transform-origin: 0 50%; transform: scaleX(0); pointer-events: none;
+}
+.scroll-progress[hidden], html.menu-open .scroll-progress { display: none; }
+@media (prefers-reduced-motion: reduce) { .scroll-progress { display: none; } }
