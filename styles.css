@@ -1770,3 +1770,29 @@ body.is-locked { overflow: hidden; }
 .book-now__other { margin-top: 1.5rem; color: var(--ink-soft); }
 .quote-form__title { margin: 0; font-size: clamp(1.6rem, 3vw, 2.2rem); }
 @media (prefers-reduced-motion: reduce) { .book-card, .book-card__go svg { transition: none; } .book-card:hover { transform: none; } }
+
+/* Google-branded review cards: real review text, verbatim. No names or per-review stars (not verified). */
+.g-logo { flex: none; width: 26px; height: 26px; }
+.quote--google { background: var(--white); color: var(--ink); border: 1px solid rgba(255, 255, 255, .5); box-shadow: 0 1px 2px rgba(0, 0, 0, .2), 0 18px 40px -18px rgba(0, 0, 0, .6); }
+.quote__top { display: flex; align-items: center; gap: .6rem; margin-bottom: 1.1rem; }
+.quote__src { color: #5F6368; font-size: .9rem; font-weight: 700; }
+.quote--google blockquote { color: var(--ink); }
+.quote--google figcaption a { display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; color: #1A73E8; font-weight: 700; text-decoration: none; }
+.quote--google figcaption a:hover { text-decoration: underline; }
+.quote--google figcaption svg { width: 16px; height: 16px; fill: currentColor; }
+.quote--google figcaption a:focus-visible { outline: 3px solid #1A73E8; outline-offset: 2px; border-radius: 6px; }
+.g-badge { display: inline-flex; align-items: center; gap: .75rem; margin: -1rem 0 2rem; padding: .7rem 1.1rem .7rem .8rem; background: var(--white); border-radius: 999px; color: var(--ink); text-decoration: none; box-shadow: 0 14px 30px -14px rgba(0, 0, 0, .6); transition: transform .35s var(--ease-out); }
+.g-badge .g-logo { width: 30px; height: 30px; }
+.g-badge__text { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .2rem .5rem; }
+.g-badge__score { font-family: var(--font-display); font-size: 1.35rem; font-weight: 800; }
+.g-badge__stars { display: inline-flex; gap: 2px; }
+.g-badge__stars svg { width: 18px; height: 18px; fill: #FBBC04; }
+.g-badge__count { color: #5F6368; font-size: .95rem; font-weight: 700; }
+.g-badge:hover { transform: translateY(-2px); }
+.g-badge:focus-visible { outline: 3px solid var(--hivis); outline-offset: 3px; }
+.rating-card .stars svg { fill: #FBBC04; }
+@media (prefers-reduced-motion: reduce) { .g-badge { transition: none; } .g-badge:hover { transform: none; } }
+.g-logo--lg { width: 44px; height: 44px; margin-bottom: .4rem; }
+.on-dark .g-badge, .on-dark .g-badge__score { color: var(--ink); }
+.on-dark .quote--google blockquote, .on-dark .quote--google p { color: var(--ink); }
+.on-dark .quote--google figcaption a { color: #1A73E8; }
